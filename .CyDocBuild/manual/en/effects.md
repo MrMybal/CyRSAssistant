@@ -4,15 +4,19 @@ title: Inspect and tune installed effects
 description: Read real effect values, edit techniques, undo changes and save a preset.
 section: Rendering / ReShade effects
 order: 6
-revision: 3
+revision: 4
+kind: guide
+previous: permissions
+next: create
 ---
 
 ## Overview {#overview}
 
-1. Open Effects and Scan effects to enumerate loaded techniques and parameters.
-2. Use Filter; expand Techniques or Parameters. Read filenames, labels, values and tooltips.
-3. Toggle a technique or edit a value. Confirm numeric edits with Enter. Read-only values cannot be edited here.
-4. Compare the rendering, Undo last edit when available, then Save preset only to persist the current settings.
+**Goal:** learn one control without generating a new effect. **Before starting:** load a compiled FX with editable values in ReShade and keep a copy of your preset. This panel workflow needs no provider connection.
+
+```steps
+{"items": [{"title": "Find a loaded control", "body": "Open Effects, click Scan effects and use Filter. Expand Techniques or Parameters; read the filename, label, value and tooltip.", "result": "You have a unique loaded effect and an editable parameter.", "troubleshooting": "No rows? Check [compilation and performance mode](doc:troubleshooting#effects). Scan refreshes inventory; Load / reload effects recompiles files."}, {"title": "Try one bounded edit", "body": "Note the original value. Toggle a technique or edit one value; confirm numeric edits with Enter. Read-only runtime values cannot be edited here.", "result": "The displayed value updates and the scene reflects that control when its technique is active.", "troubleshooting": "A loaded but disabled technique may have no visible effect. Check its activation before making another edit."}, {"title": "Undo or keep the result", "body": "Compare the scene. Use Undo last edit while its single snapshot remains valid; otherwise keep the result and explicitly Save preset when satisfied.", "result": "Undo restores the tracked value, or the active preset is saved with your chosen settings.", "troubleshooting": "Manual edits, a new scan or a reload may invalidate Undo. Keep preset backups before larger changes."}]}
+```
 
 | Action | What it changes |
 | --- | --- |

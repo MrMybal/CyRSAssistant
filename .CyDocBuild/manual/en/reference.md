@@ -2,10 +2,13 @@
 id: reference
 title: Limits and technical reference
 description: Check supported APIs, effect limits, capture sizes and tool budgets.
-section: Guides
+section: Help and reference
 order: 18
-revision: 4
+revision: 5
 parent: troubleshooting
+kind: guide
+previous: troubleshooting
+next: glossary
 ---
 
 ## Overview {#overview}

@@ -2,10 +2,13 @@
 id: dx12-hud
 title: DX12, restauration et limites du HUD
 description: Comprenez les pipelines DX12, la restauration et les limites du retrait du HUD.
-section: Guides
+section: Rendu / Shaders du jeu
 order: 10
-sourceRevision: 3
+sourceRevision: 4
 parent: native-shaders
+kind: guide
+previous: native-shaders
+next: capture
 ---
 
 ## Vue d’ensemble {#overview}
@@ -19,7 +22,7 @@ DXIL utilise Microsoft DXC et son validateur fournis. Espaces de registres, sign
 3. Lisez limitations/erreurs et ReShade Log. Gardez l’original en cas d’incertitude.
 
 ```diagram
-{"type": "flow", "title": "Pourquoi un filtre final ne suffit pas pour le HUD", "nodes": [{"id": "node-0", "label": "Le jeu dessine la scène", "x": 20, "y": 20, "width": 570}, {"id": "node-1", "label": "Le HUD peut être composé dans la même image", "x": 20, "y": 120, "width": 570}, {"id": "node-2", "label": "ReShade reçoit les pixels obtenus", "x": 20, "y": 220, "width": 570}, {"id": "node-3", "label": "Une étape de rendu antérieure peut être nécessaire", "x": 20, "y": 320, "width": 570}], "edges": [{"from": "node-0", "to": "node-1"}, {"from": "node-1", "to": "node-2"}, {"from": "node-2", "to": "node-3"}]}
+{"type": "flow", "title": "Pourquoi un filtre final ne suffit pas pour le HUD", "nodes": [{"id": "node-0", "label": "Le jeu dessine la scène", "x": 20, "y": 20, "width": 570}, {"id": "node-1", "label": "Le HUD peut être composé dans la même image", "x": 20, "y": 120, "width": 570}, {"id": "node-2", "label": "ReShade reçoit les pixels obtenus", "x": 20, "y": 220, "width": 570}, {"id": "node-3", "label": "Une étape de rendu antérieure peut être nécessaire", "x": 20, "y": 320, "width": 570}], "edges": [{"from": "node-0", "to": "node-1"}, {"from": "node-1", "to": "node-2"}, {"from": "node-2", "to": "node-3"}], "description": "Lorsque scène et HUD partagent déjà l’image finale, un post-traitement ne peut pas retrouver les pixels masqués."}
 ```
 
 ```callout

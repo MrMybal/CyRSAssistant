@@ -2,20 +2,22 @@
 id: install
 title: Installation and requirements
 description: Place the add-on, companion, DXC runtime and manual beside the rendering executable.
-section: Guides
+section: Get started
 order: 1
-revision: 4
+revision: 5
 parent: start
+kind: guide
+previous: start
+next: tour
 ---
 
 ## Overview {#overview}
 
 Use a 64-bit Windows game, ReShade 6.8 with full add-on support and the Microsoft Visual C++ 2015–2022 x64 runtime. The integration targets API 20 and the ImGui 1.92.5 bridge. Native game-shader replacement supports Direct3D 11/12 pixel shaders, not every graphics API.
 
-1. Close the game and back up an existing installation.
-2. Find the folder containing the game’s ReShade DLL, such as dxgi.dll or d3d11.dll. Use the rendering executable’s folder, not a separate launcher.
-3. Extract the install ZIP directly there, retaining its folders. The developer ZIP has a different layout.
-4. Start the game, check ReShade > Add-ons / Log, then open CyRSAssistant.
+```steps
+{"items": [{"title": "Prepare the game folder", "body": "Close the game. Back up an existing installation and locate the ReShade DLL used by the rendering executable, for example dxgi.dll or d3d11.dll.", "result": "You have the actual rendering folder and a backup.", "troubleshooting": "A launcher may use a different folder. Check where ReShade itself loads."}, {"title": "Extract the install ZIP", "body": "Extract the complete Windows x64 install ZIP there, keeping all subfolders. The developer ZIP has a different layout.", "result": "The add-on, companion, CLI, runtime and CyRSAssistant/Documentation match the layout below.", "troubleshooting": "Restore the complete folder tree; see [missing add-on or files](doc:troubleshooting#installation)."}, {"title": "Check the panel and help", "body": "Start the game, open ReShade (Home by default), check Add-ons / Log and open CyRSAssistant. In Help, choose Open documentation.", "result": "The panel is visible and the local manual opens even before connecting a provider.", "troubleshooting": "Check the [installation and help checks](doc:troubleshooting#installation), then continue with [Connection](doc:connect)."}]}
+```
 
 ```text
 Game folder

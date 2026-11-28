@@ -1,7 +1,8 @@
 import { createDocumentation, parseLink, hasAnchor } from 'cydoc';
 import { readFile, readdir, lstat } from 'node:fs/promises';
-import { resolve, relative } from 'node:path';
+import { resolve, relative, dirname } from 'node:path';
 import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
 const root=resolve(process.argv[2] || '../Documentation'), resources=resolve(root,'DocData');
 const data=JSON.parse(await readFile(resolve(resources,'manifest.json'),'utf8'));
 const docs=createDocumentation(data);
@@ -27,6 +28,14 @@ async function asset(value,base=resources) {
 for(const page of data.pages) {
   const other=pages[page.locale==='en'?'fr':'en'].get(page.id);
   assert.equal(page.parent,other.parent,page.id);
+  assert.equal(page.previous,other.previous,page.id);
+  assert.equal(page.next,other.next,page.id);
+  assert.equal(page.kind,other.kind,page.id);
+  for (const target of [page.previous,page.next].filter(Boolean)) {
+    const route=docs.canonicalRoute(parseLink("#/"+page.locale+"/"+target.replace("#","/")));
+    const found=docs.resolve(route.pageId,route.locale);
+    assert.ok(found && (!route.anchor || hasAnchor(found.page,route.anchor)),"Broken learning path: "+target);
+  }
   assert.deepEqual(page.headings.map(h=>h.id),other.headings.map(h=>h.id),page.id);
   const media=html=>[...html.matchAll(/data-cydoc-id="([^"]+)"/g)].map(m=>m[1]);
   assert.deepEqual(media(page.html),media(other.html),page.id);
@@ -39,7 +48,16 @@ for(const page of data.pages) {
   for(const src of page.assets || []) await asset(src);
   for(const m of page.html.matchAll(/<(?:img|source|script)\b[^>]*\bsrc="([^"]+)"/g)) await asset(m[1]);
 }
-assert.ok(diagrams>=18);
+assert.equal(diagrams,18);
+assert.ok(data.pages.filter(p=>['chat','connect'].includes(p.id)).every(p=>p.kind==='guide'),'Illustrated guide classification');
+const contract=JSON.parse(await readFile(resolve(dirname(fileURLToPath(import.meta.url)),'public-addresses.json'),'utf8'));
+for (const old of contract.pages) {
+  const found=docs.resolve(old.id,old.locale);
+  assert.ok(found,'Removed page '+old.id);
+  for (const anchor of old.anchors) assert.ok(hasAnchor(found.page,anchor),'Removed anchor '+old.locale+'/'+old.id+'/'+anchor);
+  for (const id of old.media) assert.ok(found.page.html.includes('data-cydoc-id=\"'+id+'\"'),'Removed media '+id);
+}
+for (const [alias,target] of Object.entries(contract.aliases)) assert.equal(data.aliases[alias],target,'Changed alias '+alias);
 assert.ok(docs.search('threshold','en').length && docs.search('précompil','fr').length);
 const assets=['assets/cyrsassistant-logo-turquoise.png','assets/screenshots/chat-preview.png','assets/screenshots/connection-preview.png'];
 const allowed=new Set(['Documentation.html','DocAI.md','index.html','index.en.html','index.fr.html',...['legacy.js','data.js','manifest.json','viewer.js','viewer.css','reader.css','media-image.js','LICENSE.CyDoc.txt','translation-report.json',...assets].map(p=>'DocData/'+p)]);

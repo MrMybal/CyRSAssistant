@@ -2,15 +2,18 @@
 id: sdk
 title: CyMCPSDK, CLI and advanced options
 description: Use the shared operation registry, private results, session history and configured external tools.
-section: Reference
+section: Advanced use
 parent: cli
 order: 18
-revision: 4
+revision: 6
+kind: guide
+previous: cli
+next: mcp
 ---
 
 ## Overview {#overview}
 
-Version 0.10.1 integrates **CyMCPSDK 0.7.1**, revision `34d4bcae126bc83d1a2925b5047dac36e3d09d92`. Core, Platform, Http, MCP and AI are compiled from the pinned source archive. Local engine supervision and ChatUI are not linked: the application connects to existing local services, and ReShade's ImGui bridge does not provide CyUI DocumentViews. The existing chat panel receives Conversation events on a worker, while all ReShade changes stay on the game's thread.
+This release integrates **CyMCPSDK 0.7.5**, revision `35d2d4fd85982d3d0ba278594e85fa37f325b4f2`. Core, Platform, Http, MCP and AI are compiled from the pinned source archive. Local engine supervision and ChatUI are not linked: the application connects to existing local services, and ReShade's ImGui bridge does not provide CyUI DocumentViews. The existing chat panel receives Conversation events on a worker, while all ReShade changes stay on the game's thread.
 
 ## Shared operations {#operations}
 
@@ -58,6 +61,8 @@ The native command-line MCP entry point uses local stdio, launched with the same
 This is a generic native stdio configuration; use the actual executable path and the client’s configuration format. Add `--pipe` before `mcp` when several games run, and `--allow-write` only for a trusted writing client.
 
 ## Local HTTP MCP access {#local-access}
+
+The same HTTP server publishes `GET /.well-known/cymcp` without a token in every profile. Its only fields are `protocol: "mcp"`, `path: "/mcp"`, `name: "CyRSAssistant"`, the MCP server version (0.7.5) and `requiresToken` for the active profile. It publishes no secrets or tool catalogue. CyMCPHub scans ports and uses the SDK's `probe_local_mcp` to identify the server, including protected profiles. CyRSAssistant does not scan ports. Disabling MCP closes the server and its advertisement. The SDK `/v1` route retains separate authentication; opening `/mcp` in Free does not open `/v1`.
 
 Enable **Options > Enable local MCP**. The local companion starts the server independently of a chat provider. Copy its `http://127.0.0.1:<port>/mcp` address. The server listens on loopback only; the port changes when restarted.
 

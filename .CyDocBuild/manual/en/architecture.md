@@ -2,10 +2,13 @@
 id: architecture
 title: How the assistant works
 description: Understand how ReShade, the companion and a provider process a request.
-section: Guides
+section: Get started
 order: 120
-revision: 3
-parent: protocol
+revision: 4
+parent: chat
+kind: guide
+previous: chat
+next:
 ---
 
 ## How a request runs {#design-1}
@@ -13,7 +16,7 @@ parent: protocol
 CyRSAssistant connects the ReShade panel to a local companion and the provider you select. Open Chat for the conversation; use Effects or Shaders to inspect the actual result.
 
 ```diagram
-{"type":"flow","title":"From your request to the rendered result","nodes":[{"id":"chat","label":"Your message in ReShade","x":20,"y":20,"width":570},{"id":"service","label":"Local companion and selected provider","x":20,"y":120,"width":570},{"id":"tools","label":"Read current effects and propose an action","x":20,"y":220,"width":570},{"id":"runtime","label":"ReShade checks and applies the action","x":20,"y":320,"width":570},{"id":"review","label":"Inspect the result, adjust or restore","x":20,"y":420,"width":570}],"edges":[{"from":"chat","to":"service"},{"from":"service","to":"tools"},{"from":"tools","to":"runtime"},{"from":"runtime","to":"review"}]}
+{"type": "flow", "title": "From your request to the rendered result", "nodes": [{"id": "chat", "label": "Your message in ReShade", "x": 20, "y": 20, "width": 570}, {"id": "service", "label": "Local companion and selected provider", "x": 20, "y": 120, "width": 570}, {"id": "tools", "label": "Read current effects and propose an action", "x": 20, "y": 220, "width": 570}, {"id": "runtime", "label": "ReShade checks and applies the action", "x": 20, "y": 320, "width": 570}, {"id": "review", "label": "Inspect the result, adjust or restore", "x": 20, "y": 420, "width": 570}], "edges": [{"from": "chat", "to": "service"}, {"from": "service", "to": "tools"}, {"from": "tools", "to": "runtime"}, {"from": "runtime", "to": "review"}], "description": "The companion sends requests to the selected provider. ReShade validates rendering actions, and you inspect the result in the game."}
 ```
 
 ## Choose the correct target {#design-2}

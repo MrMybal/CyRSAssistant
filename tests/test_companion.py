@@ -157,7 +157,12 @@ class TransportTests(unittest.TestCase):
             final = client.call("echo", runtime=1)
             self.assertEqual(final["processed"], 2)
         finally:
-            process.communicate("\n", timeout=5)
+            try:
+                process.communicate("\n", timeout=15)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.communicate(timeout=5)
+                raise
             self.assertEqual(process.returncode, 0)
 
 

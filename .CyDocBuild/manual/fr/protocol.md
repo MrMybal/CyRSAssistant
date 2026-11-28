@@ -2,11 +2,13 @@
 id: protocol
 title: API du pont local
 description: Appelez le pont local avec les jetons du runtime et les données documentées.
-section: Guides
+section: Clients externes / API
 order: 100
-sourceRevision: 5
+sourceRevision: 6
 kind: api
 parent: mcp
+previous: advanced-workflows
+next:
 ---
 
 ## Transport {#transport}

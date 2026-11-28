@@ -2,10 +2,13 @@
 id: advanced-workflows
 title: Advanced CLI, catalog and shader workflows
 description: Use the catalog, command-line API and external clients for advanced tasks.
-section: Guides
+section: Advanced use
 order: 110
-revision: 3
+revision: 4
 parent: cli
+kind: guide
+previous: mcp
+next: protocol
 ---
 
 ## Advanced command-line workflow {#advanced-1}

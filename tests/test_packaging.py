@@ -31,7 +31,7 @@ class PackagingTests(unittest.TestCase):
         shutil.copyfile(source / "assets/sdk-options.example.json", self.root / "assets/sdk-options.example.json")
         for name in ("LICENSE", "THIRD_PARTY.md", "README.md", "README.fr.md", "VERSION.md", "VERSION.fr.md", "CMakeLists.txt"):
             shutil.copyfile(source / name, self.root / name)
-        for name in ("runtime-licenses.lock.json", "dependencies.lock.json", "cymcpsdk.lock.json"):
+        for name in ("runtime-licenses.lock.json", "dependencies.lock.json", "cymcpsdk.lock.json", "curl.lock.json"):
             shutil.copyfile(source / "tools" / name, self.root / "tools" / name)
         self.binary = self.root / "build/bin/Release/CyRSAssistant.addon64"
         self.binary.parent.mkdir(parents=True)
@@ -40,7 +40,7 @@ class PackagingTests(unittest.TestCase):
         self.service.write_bytes(b"frozen companion test fixture")
         self.sdk_cli = self.binary.with_name("CyRSAssistantCLI.exe")
         self.sdk_cli.write_bytes(b"native SDK fixture")
-        self.sdk_cli.with_suffix('.build.json').write_text(json.dumps({'application_version':delivery.VERSION,'sdk':json.loads((source/'tools/cymcpsdk.lock.json').read_text()),'sha256':hashlib.sha256(self.sdk_cli.read_bytes()).hexdigest()}))
+        self.sdk_cli.with_suffix('.build.json').write_text(json.dumps({'application_version':delivery.VERSION,'sdk':json.loads((source/'tools/cymcpsdk.lock.json').read_text()),'curl':json.loads((source/'tools/curl.lock.json').read_text()),'sha256':hashlib.sha256(self.sdk_cli.read_bytes()).hexdigest()}))
         shutil.copytree(source/'vendor/cymcpsdk',self.root/'vendor/cymcpsdk')
         runtime = self.binary.parent / "CyRSAssistantRuntime"
         runtime.mkdir()
@@ -106,7 +106,7 @@ class PackagingTests(unittest.TestCase):
                 self.assertEqual(archive.read(prefix + name), (self.root / name).read_bytes())
                 self.assertEqual(archive.read(prefix + "source/" + name), (self.root / name).read_bytes())
             self.assertTrue(all("/internal/" not in name for name in archive.namelist()))
-            for item in ("cydoc.config.json", "package.json", "package-lock.json", "vendor/cydoc-0.1.0.tgz"):
+            for item in ("cydoc.config.json", "package.json", "package-lock.json", json.loads((self.root / ".CyDocBuild/cydoc.lock.json").read_text(encoding="utf-8"))["package"]):
                 self.assertIn(prefix + "source/.CyDocBuild/" + item, archive.namelist())
 
     def test_user_configuration_and_catalog_are_preserved_and_excluded(self):

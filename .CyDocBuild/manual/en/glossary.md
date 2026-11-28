@@ -4,7 +4,11 @@ title: Glossary
 description: Understand FX, presets, techniques, bytecode, PSOs and version tokens.
 section: Help and reference
 order: 19
-revision: 3
+revision: 4
+kind: guide
+parent: reference
+previous: reference
+next: licensing
 ---
 
 ## Overview {#overview}

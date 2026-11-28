@@ -2,11 +2,22 @@
 
 [Retour au README](README.fr.md) · [English](VERSION.md)
 
-**Application : 0.10.1 · Statut : PROTOTYPE**<br>
-**Paquet publié : 0.10.1 · Windows x64**<br>
+**Application : 0.10.2 · Statut : PROTOTYPE**<br>
+**Paquet publié : 0.10.2 · Windows x64**<br>
 **Cible : ReShade 6.8 / API 20 avec prise en charge complète des add-ons**
 
 Cette préversion est destinée aux essais et aux retours. La qualité du rendu et la compatibilité dépendent du jeu et des shaders sélectionnés. Sa publication ne constitue pas une prise en charge stable de tous les jeux.
+
+## Changements en 0.10.2 — découverte MCP et documentation guidée
+
+- CyMCPSDK 0.7.5 compilé depuis les sources locales à la révision `35d2d4fd85982d3d0ba278594e85fa37f325b4f2`, avec les corrections de découverte MCP.
+- Annonce publique minimale sur le serveur HTTP existant, cohérente avec le profil actif ; `/v1` reste authentifié même en Free.
+- Profils et choix utilisateur conservés ; Free reste le défaut sans jeton ni blocage SDK supplémentaire des opérations exposées.
+- libcurl 8.23.0 compilé depuis ses sources épinglées, lié statiquement avec TLS Schannel ; licence et manuel bilingue actualisés.
+- CyDoc 0.2.0 à la révision `9837f815cdaa67e3206f68e15d04f4700f040dbf` : parcours explicites, tutoriels avec résultats attendus et dépannage, recherche filtrée et schémas avec explication textuelle et agrandissement dans la fenêtre.
+- Conservation des 27 pages par langue, des liens de pages/sections/médias et des alias, avec un guide IA séparé.
+
+[Téléchargements et notes 0.10.2](https://github.com/MrMybal/CyRSAssistant/releases/tag/v0.10.2)
 
 ## Changements en 0.10.1 — profils MCP locaux
 

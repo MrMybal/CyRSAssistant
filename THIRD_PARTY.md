@@ -4,8 +4,9 @@ The complete license texts are in `LICENCES/` at the root of both ZIP distributi
 
 | Component | Use | Included notice |
 | --- | --- | --- |
-| CyMCPSDK 0.7.1 | Native operation registry, conversations, MCP and console frontend | LICENCES/CyMCPSDK.txt, LICENCES/cpp-httplib.txt, LICENCES/PicoSHA2.txt |
-| CyDoc 0.1.0 (pinned source archive) | Local documentation reader and image module | LICENCES/CyDoc.txt |
+| CyMCPSDK 0.7.5 | Native operation registry, conversations, MCP and console frontend | LICENCES/CyMCPSDK.txt, LICENCES/cpp-httplib.txt, LICENCES/PicoSHA2.txt |
+| libcurl 8.23.0 | SDK HTTP(S), static Windows build with Schannel | LICENCES/curl.txt |
+| CyDoc 0.2.0 (pinned source archive) | Local documentation reader and image module | LICENCES/CyDoc.txt |
 | ReShade 6.8.0 | Add-on API and ImGui bridge | LICENCES/ReShade.txt |
 | Dear ImGui 1.92.5-docking | Overlay interface | LICENCES/DearImGui.txt |
 | nlohmann/json 3.12.0 | JSON protocol | LICENCES/nlohmann-json.txt |
@@ -22,3 +23,5 @@ The DXC notices also remain alongside its DLLs in `CyRSAssistantRuntime/`. In th
 CyDoc is pinned by commit and package SHA-256 in .CyDocBuild/cydoc.lock.json. Its MIT notice is also included in the complete offline export. Node.js, marked, PrismJS and esbuild are generation dependencies, not installed application runtimes. Only the image module is shipped; no Three.js runtime is included.
 
 CyMCPSDK is built from the source snapshot pinned in `tools/cymcpsdk.lock.json`. Its Core, Platform, Http, MCP and AI modules are statically linked into CyRSAssistantCLI.exe. The application remains GPL-3.0-only. Provider CLIs, local model services and weights are supplied by the user.
+
+libcurl sources are pinned by SHA-256 in `tools/curl.lock.json` and compiled in this application's build directory. The build first uses the sibling SDK's cached source archive, then the official curl download if needed. Windows TLS uses Schannel and the system certificate store; no extra curl or TLS DLL is distributed.

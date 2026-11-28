@@ -2,10 +2,13 @@
 id: architecture
 title: Fonctionnement de l’assistant
 description: Comprenez comment ReShade, le compagnon et un fournisseur traitent une demande.
-section: Guides
+section: Prise en main
 order: 120
-sourceRevision: 3
-parent: protocol
+sourceRevision: 4
+parent: chat
+kind: guide
+previous: chat
+next:
 ---
 
 ## Parcours d’une demande {#design-1}
@@ -13,7 +16,7 @@ parent: protocol
 CyRSAssistant relie le panneau ReShade à un compagnon local et au fournisseur choisi. Ouvrez Tchat pour discuter ; utilisez Effets ou Shaders pour inspecter le résultat réel.
 
 ```diagram
-{"type":"flow","title":"De votre demande au résultat affiché","nodes":[{"id":"chat","label":"Votre message dans ReShade","x":20,"y":20,"width":570},{"id":"service","label":"Compagnon local et fournisseur choisi","x":20,"y":120,"width":570},{"id":"tools","label":"Lecture des effets et proposition d’une action","x":20,"y":220,"width":570},{"id":"runtime","label":"ReShade vérifie et applique l’action","x":20,"y":320,"width":570},{"id":"review","label":"Observer, ajuster ou restaurer","x":20,"y":420,"width":570}],"edges":[{"from":"chat","to":"service"},{"from":"service","to":"tools"},{"from":"tools","to":"runtime"},{"from":"runtime","to":"review"}]}
+{"type": "flow", "title": "De votre demande au résultat affiché", "nodes": [{"id": "chat", "label": "Votre message dans ReShade", "x": 20, "y": 20, "width": 570}, {"id": "service", "label": "Compagnon local et fournisseur choisi", "x": 20, "y": 120, "width": 570}, {"id": "tools", "label": "Lecture des effets et proposition d’une action", "x": 20, "y": 220, "width": 570}, {"id": "runtime", "label": "ReShade vérifie et applique l’action", "x": 20, "y": 320, "width": 570}, {"id": "review", "label": "Observer, ajuster ou restaurer", "x": 20, "y": 420, "width": 570}], "edges": [{"from": "chat", "to": "service"}, {"from": "service", "to": "tools"}, {"from": "tools", "to": "runtime"}, {"from": "runtime", "to": "review"}], "description": "Le compagnon transmet les demandes au fournisseur choisi. ReShade valide les actions de rendu et vous contrôlez le résultat dans le jeu."}
 ```
 
 ## Choisir la bonne cible {#design-2}

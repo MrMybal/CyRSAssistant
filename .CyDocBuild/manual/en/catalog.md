@@ -4,7 +4,10 @@ title: Catalog, descriptions and portability
 description: Scan shader files, create reusable descriptions and transfer metadata.
 section: Advanced use
 order: 11
-revision: 3
+revision: 4
+kind: guide
+previous:
+next: cli
 ---
 
 ## Overview {#overview}

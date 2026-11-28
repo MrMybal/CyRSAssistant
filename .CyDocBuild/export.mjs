@@ -1,6 +1,6 @@
 // Application generation through CyDoc's public CLI and comment adapter.
 import { execFileSync } from 'node:child_process';
-import { copyFile, writeFile, readFile, mkdir, cp, rm } from 'node:fs/promises';
+import { copyFile, writeFile, readFile, mkdir, cp, rm, appendFile } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
@@ -18,7 +18,7 @@ if(pages.length!==2 || pages.some(p=>p.id!=='python-client') || !pages.some(p=>p
 for(const page of pages) {
   const hash=createHash('sha256').update(page.markdown).digest('hex');
   if(reviewed[page.locale]!==hash) throw Error('Review the '+page.locale+' API translation and update api-revisions.json');
-  const metadata={id:page.id,title:page.title,description:page.description,section:page.section,parent:'protocol',kind:'api',order:100,symbol:page.symbol,[page.locale==='en'?'revision':'sourceRevision']:String(reviewed.revision)};
+  const metadata={id:page.id,title:page.title,description:page.description,section:page.section,parent:'protocol',kind:'api',order:100,previous:'protocol',next:'',symbol:page.symbol,[page.locale==='en'?'revision':'sourceRevision']:String(reviewed.revision)};
   const markdown='---\n'+Object.entries(metadata).map(([key,value])=>key+': '+value).join('\n')+'\n---\n\n'+page.markdown+'\n';
   await writeFile(resolve(content,page.locale,'python-client.md'),markdown);
 }
@@ -40,3 +40,5 @@ for(const locale of ['en','fr']) {
   await writeFile(resolve(output,'index.'+locale+'.html'),html);
   if(locale==='en') await writeFile(resolve(output,'index.html'),html);
 }
+
+await appendFile(resolve(output,'DocAI.md'), '\n---\n\n' + await readFile(resolve(work,'DocAI.md'),'utf8'));

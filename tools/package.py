@@ -26,6 +26,7 @@ REQUIRED_LICENSES = (
     'CyRSAssistant-GPL-3.0.txt',
     'CyDoc.txt',
     'CyMCPSDK.txt',
+    'curl.txt',
     'cpp-httplib.txt',
     'PicoSHA2.txt',
     'DXC-LLVM.txt',
@@ -51,7 +52,8 @@ def validate_delivery(binary, service):
     sdk_cli = binary.with_name('CyRSAssistantCLI.exe')
     sdk = json.loads(sdk_cli.with_suffix('.build.json').read_text(encoding='utf-8'))
     expected_sdk = json.loads((ROOT / 'tools/cymcpsdk.lock.json').read_text(encoding='utf-8'))
-    if sdk['application_version'] != VERSION or sdk['sdk'] != expected_sdk or sdk['sha256'] != hashlib.sha256(sdk_cli.read_bytes()).hexdigest():
+    expected_curl = json.loads((ROOT / 'tools/curl.lock.json').read_text(encoding='utf-8'))
+    if sdk['application_version'] != VERSION or sdk['sdk'] != expected_sdk or sdk.get('curl') != expected_curl or sdk['sha256'] != hashlib.sha256(sdk_cli.read_bytes()).hexdigest():
         raise ValueError('SDK executable is stale. Rebuild tools/build.py.')
     source_archive = ROOT / expected_sdk['archive']
     if hashlib.sha256(source_archive.read_bytes()).hexdigest() != expected_sdk['sha256']:
@@ -60,6 +62,8 @@ def validate_delivery(binary, service):
         for notice, member in [('CyMCPSDK.txt','LICENSE'),('cpp-httplib.txt','third_party/httplib/LICENSE'),('PicoSHA2.txt','third_party/picosha2/LICENSE')]:
             if (ROOT/'LICENCES'/notice).read_bytes() != source.extractfile(member).read():
                 raise ValueError('SDK license differs from original: '+notice)
+    if hashlib.sha256((ROOT/'LICENCES/curl.txt').read_bytes()).hexdigest() != expected_curl['license_sha256']:
+        raise ValueError('libcurl license differs from the pinned source')
     manifest = json.loads(service.with_suffix(".build.json").read_text(encoding="utf-8"))
     expected = json.loads((ROOT / "tools/runtime-licenses.lock.json").read_text(encoding="utf-8"))
     if manifest["application_version"] != VERSION or manifest["sha256"] != hashlib.sha256(service.read_bytes()).hexdigest():
@@ -218,6 +222,9 @@ def package(install=False):
             shutil.copytree(ROOT / "assets", destination / "assets")
             for name in ("README.md", "README.fr.md", "VERSION.md", "VERSION.fr.md"):
                 shutil.copy2(ROOT / name, destination / name)
+                if name.startswith("README"):
+                    readme = destination / name
+                    readme.write_text(readme.read_text(encoding="utf-8").replace("(.CyDocBuild/DocAI.md)", "(source/.CyDocBuild/DocAI.md)"), encoding="utf-8")
             shutil.copytree(ROOT / "companion", destination / "companion", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
             for module, name in (("companion.mcp", "run_mcp.py"), ("companion", "run_companion.py")):
                 (destination / name).write_text(f'import runpy\nrunpy.run_module("{module}", run_name="__main__")\n', encoding="utf-8")

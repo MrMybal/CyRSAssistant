@@ -2,10 +2,13 @@
 id: capture
 title: Capture et retour visuel
 description: Capturez une image et donnez un retour visuel depuis un client externe.
-section: Guides
+section: Rendu / Shaders du jeu
 order: 12
-sourceRevision: 3
+sourceRevision: 4
 parent: native-shaders
+kind: guide
+previous: dx12-hud
+next:
 ---
 
 ## Vue d’ensemble {#overview}

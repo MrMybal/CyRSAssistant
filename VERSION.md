@@ -2,11 +2,22 @@
 
 [Back to README](README.md) · [Français](VERSION.fr.md)
 
-**Application: 0.10.1 · Stage: PROTOTYPE**<br>
-**Published package: 0.10.1 · Windows x64**<br>
+**Application: 0.10.2 · Stage: PROTOTYPE**<br>
+**Published package: 0.10.2 · Windows x64**<br>
 **Target: ReShade 6.8 / API 20 with full add-on support**
 
 This prerelease is intended for testing and feedback. Rendering quality and compatibility depend on the game and selected shaders. Publication does not establish stable support for every game.
+
+## Changes in 0.10.2 — MCP discovery and guided documentation
+
+- CyMCPSDK 0.7.5 built from local sources at `35d2d4fd85982d3d0ba278594e85fa37f325b4f2`, including the MCP discovery fixes.
+- Minimal public advertisement on the existing HTTP server follows the active profile; `/v1` stays authenticated even in Free.
+- Profiles and explicit user settings preserved; Free remains the default with no token or extra SDK restrictions on exposed operations.
+- libcurl 8.23.0 built from pinned sources, statically linked with Schannel TLS; license and bilingual manual updated.
+- CyDoc 0.2.0 at `9837f815cdaa67e3206f68e15d04f4700f040dbf`: explicit learning paths, tutorials with expected results and recovery, filtered search and diagrams with text explanations and in-window enlargement.
+- Keep all 27 pages per language, stable page/section/media links and aliases, with separate assistant guidance.
+
+[Download 0.10.2 and release notes](https://github.com/MrMybal/CyRSAssistant/releases/tag/v0.10.2)
 
 ## Changes in 0.10.1 — local MCP profiles
 

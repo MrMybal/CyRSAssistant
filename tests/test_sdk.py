@@ -17,6 +17,7 @@ from companion.transport import Client, version
 
 ROOT = Path(__file__).resolve().parents[1]
 CLI = ROOT / 'build/bin/Release/CyRSAssistantCLI.exe'
+PROBE = CLI.with_name('sdk_mcp_probe.exe')
 
 class Mcp:
     def __init__(self, *args):
@@ -239,14 +240,48 @@ class RealReShadeTests(unittest.TestCase):
         def write(url,value,token=None):
             current=self.client.state(self.runtime)
             return rpc(url,'tools/call',{'name':'cyrs_apply_patch','arguments':{**version(current),'changes':[{'kind':'parameter','id':self.parameter_id(),'value':[value]}]}},token)['result']
+        server_version=json.loads(subprocess.check_output([str(CLI),'version'],text=True))['sdk']
+        def sdk(url,**args):
+            response=subprocess.run([str(PROBE)],input=json.dumps({'url':url,**args}),capture_output=True,text=True,timeout=15)
+            self.assertEqual(response.returncode,0,response.stderr)
+            return json.loads(response.stdout)
+        def discovery(info):
+            url=info['url'];required=info['requires_token']
+            public=url.removesuffix('/mcp')+'/.well-known/cymcp'
+            for headers in [{},{'Authorization':'Bearer invalid-token'}]:
+                with urllib.request.urlopen(urllib.request.Request(public,headers=headers),timeout=10) as response:
+                    self.assertEqual(response.headers['Cache-Control'],'no-store')
+                    self.assertEqual(json.load(response),{'protocol':'mcp','path':'/mcp','name':'CyRSAssistant',
+                        'version':server_version,'requiresToken':required})
+            found=sdk(url)
+            self.assertEqual(found,{'status':'authentication_required' if required else 'active','advertised':required,
+                'name':'CyRSAssistant','version':server_version,'protocol':'' if required else '2026-07-28'})
+            # Opening /mcp in Free must not open the SDK's separate /v1 transport.
+            with self.assertRaises(urllib.error.HTTPError) as refused:initialize(url.removesuffix('/mcp')+'/v1')
+            self.assertEqual(refused.exception.code,401)
+            return public
+        def hub(info):
+            executable=os.environ.get('CYRS_MCP_HUB')
+            if not executable:return
+            with tempfile.TemporaryDirectory(dir=ROOT/'build',prefix='hub-discovery-') as directory:
+                result=subprocess.run([executable,'--workspace',directory,'--list'],capture_output=True,text=True,encoding='utf-8',timeout=60)
+                self.assertEqual(result.returncode,0,result.stderr)
+                found=[row for row in json.loads(result.stdout)['servers'] if row.get('connection',{}).get('url')==info['url']]
+                self.assertEqual(len(found),1,'CyMCPHub did not identify the owned application listener')
+                self.assertEqual(found[0]['name'],'CyRSAssistant')
+                self.assertEqual(found[0]['status'],'authentication_required' if info['requires_token'] else 'verified')
         try:
             # No profile argument: use the migrated/default choice. A fresh host defaults to Free.
             info=configure(0);self.assertEqual(info['profile'],0);self.assertFalse(info['requires_token'])
-            url=info['url'];initialize(url)
+            url=info['url'];discovery(info);hub(info);initialize(url)
             self.assertEqual(len(rpc(url,'tools/list')['result']['tools']),27)
             self.assertFalse(read(url)['isError'])
             for value in [1.2,1.3,1.4]:
                 self.assertFalse(write(url,value)['isError']);self.assertAlmostEqual(self.value(),value,places=5)
+            self.assertFalse(sdk(url,command='call',name='cyrs_get_parameters',arguments={'runtime':self.runtime})['isError'])
+            changed=sdk(url,command='call',name='cyrs_apply_patch',arguments={**version(self.client.state(self.runtime)),
+                'changes':[{'kind':'parameter','id':self.parameter_id(),'value':[1.4]}]})
+            self.assertFalse(changed['isError']);self.assertAlmostEqual(self.value(),1.4,places=5)
             source=rpc(url,'tools/call',{'name':'cyrs_read_effect_source','arguments':{'runtime':self.runtime,'file':'SDKFixture.fx'}})['result']
             self.assertFalse(source['isError']);self.assertIn('Exposure',source['structuredContent']['source'])
             scan=rpc(url,'tools/call',{'name':'cyrs_catalog_scan','arguments':version(self.client.state(self.runtime))})['result']
@@ -258,16 +293,17 @@ class RealReShadeTests(unittest.TestCase):
             private=self.client.call('get_mcp_connection',runtime=self.runtime)['connection']
             self.assertNotIn(private['capability'],json.dumps(snapshot))
             # Controlled without token retains application approval; it must not silently become Free.
-            info=configure(1);initialize(info['url']);self.assertFalse(read(info['url'])['isError'])
+            info=configure(1);discovery(info);initialize(info['url']);self.assertFalse(read(info['url'])['isError'])
             self.assertTrue(write(info['url'],1.8)['isError']);self.assertAlmostEqual(self.value(),1.4,places=5)
             # Token only has free business access, with transport authentication.
-            info=configure(2)
+            info=configure(2);discovery(info)
             with self.assertRaises(urllib.error.HTTPError) as refused:initialize(info['url'])
             self.assertEqual(refused.exception.code,401)
             token=self.client.call('get_mcp_connection',runtime=self.runtime)['connection']['token']
             initialize(info['url'],token);self.assertFalse(write(info['url'],1.5,token)['isError'])
+            initialize(info['url'].removesuffix('/mcp')+'/v1',token)
             # Protected combines transport authentication with the existing controlled business policy.
-            info=configure(3)
+            info=configure(3);public=discovery(info);hub(info)
             for token in [None,'invalid-token']:
                 with self.assertRaises(urllib.error.HTTPError) as refused:initialize(info['url'],token)
                 self.assertEqual(refused.exception.code,401)
@@ -275,6 +311,7 @@ class RealReShadeTests(unittest.TestCase):
             initialize(info['url'],token);self.assertFalse(read(info['url'],token)['isError'])
             self.assertTrue(write(info['url'],1.8,token)['isError']);self.assertAlmostEqual(self.value(),1.5)
             self.assertNotIn(token,json.dumps(self.client.state(self.runtime)))
+            self.assertFalse(sdk(info['url'],command='call',token=token,name='cyrs_get_parameters',arguments={'runtime':self.runtime})['isError'])
             configure(enabled=False)
             until=time.monotonic()+5
             while time.monotonic()<until:
@@ -282,6 +319,7 @@ class RealReShadeTests(unittest.TestCase):
                 except (OSError,urllib.error.HTTPError):break
                 time.sleep(.1)
             else:self.fail('Disabled MCP listener stayed reachable')
+            with self.assertRaises(OSError):urllib.request.urlopen(public,timeout=2)
         finally:
             self.client.call('configure_mcp_local',runtime=self.runtime,session=state['session'],enabled=False,profile=0)
             self.client.call('set_permission_mode',runtime=self.runtime,session=state['session'],mode=old_mode)

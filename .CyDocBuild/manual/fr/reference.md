@@ -2,10 +2,13 @@
 id: reference
 title: Limites et référence technique
 description: Consultez les API prises en charge, les limites et les budgets des outils.
-section: Guides
+section: Aide et référence
 order: 18
-sourceRevision: 4
+sourceRevision: 5
 parent: troubleshooting
+kind: guide
+previous: troubleshooting
+next: glossary
 ---
 
 ## Vue d’ensemble {#overview}

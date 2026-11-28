@@ -1,0 +1,829 @@
+{
+  "description": "Public addresses retained from the pre-0.2.0 manual. Extend when adding addresses; do not remove existing entries.",
+  "aliases": {
+    "overview": "start",
+    "quickstart": "install",
+    "getting-started": "install",
+    "getting-started-fr": "install",
+    "api-links": "protocol",
+    "writing": "authoring",
+    "authoring": "reference#overview",
+    "source-companion-init-py": "protocol#transport",
+    "source-companion-main-py": "protocol#transport",
+    "source-companion-capture-py": "protocol#transport",
+    "source-companion-catalog-py": "protocol#transport",
+    "source-companion-chat-py": "protocol#transport",
+    "source-companion-conversation-py": "protocol#transport",
+    "source-companion-effect-tools-py": "protocol#transport",
+    "source-companion-generation-py": "protocol#transport",
+    "source-companion-localization-py": "protocol#transport",
+    "source-companion-mcp-py": "protocol#transport",
+    "source-companion-permissions-py": "protocol#transport",
+    "source-companion-provider-py": "protocol#transport",
+    "source-companion-service-py": "protocol#transport",
+    "source-companion-transport-py": "python-client#api",
+    "source-src-addon-cpp": "protocol#transport",
+    "source-src-branding-cpp": "protocol#transport",
+    "source-src-branding-hpp": "protocol#transport",
+    "source-src-bridge-cpp": "protocol#transport",
+    "source-src-bridge-hpp": "protocol#transport",
+    "source-src-capture-hpp": "protocol#transport",
+    "source-src-connection-hpp": "protocol#transport",
+    "source-src-dxc-tools-cpp": "native-shaders#overview",
+    "source-src-dxc-tools-hpp": "native-shaders#overview",
+    "source-src-localization-hpp": "protocol#transport",
+    "source-src-manual-cpp": "protocol#help",
+    "source-src-manual-hpp": "protocol#help",
+    "source-src-manual-model-cpp": "protocol#help",
+    "source-src-manual-model-hpp": "protocol#help",
+    "source-src-permissions-hpp": "protocol#transport",
+    "source-src-pipeline-snapshot-cpp": "native-shaders#overview",
+    "source-src-pipeline-snapshot-hpp": "native-shaders#overview",
+    "source-src-protocol-hpp": "protocol#transport",
+    "source-src-resources-h": "protocol#transport",
+    "source-src-shader-lab-cpp": "native-shaders#overview",
+    "source-src-shader-lab-hpp": "native-shaders#overview",
+    "source-src-shader-tools-cpp": "native-shaders#overview",
+    "source-src-shader-tools-hpp": "native-shaders#overview"
+  },
+  "pages": [
+    {
+      "id": "advanced-workflows",
+      "locale": "en",
+      "anchors": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "advanced-1",
+        "advanced-10",
+        "advanced-11",
+        "advanced-12",
+        "advanced-2",
+        "advanced-3",
+        "advanced-4",
+        "advanced-5",
+        "advanced-7",
+        "advanced-9",
+        "code-2-L1",
+        "code-2-L2",
+        "code-2-L3",
+        "code-3-L1",
+        "code-3-L2",
+        "code-3-L3",
+        "code-3-L4",
+        "code-3-L5",
+        "code-4-L1",
+        "code-4-L2",
+        "code-4-L3",
+        "code-5-L1",
+        "code-5-L2",
+        "code-6-L1"
+      ],
+      "media": []
+    },
+    {
+      "id": "architecture",
+      "locale": "en",
+      "anchors": [
+        "design-1",
+        "design-10",
+        "design-11",
+        "design-12",
+        "design-2",
+        "design-3",
+        "design-4",
+        "design-5",
+        "design-6",
+        "design-7",
+        "design-8",
+        "design-9"
+      ],
+      "media": []
+    },
+    {
+      "id": "capture",
+      "locale": "en",
+      "anchors": [
+        "L1",
+        "overview",
+        "related"
+      ],
+      "media": []
+    },
+    {
+      "id": "catalog",
+      "locale": "en",
+      "anchors": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "overview",
+        "related"
+      ],
+      "media": []
+    },
+    {
+      "id": "chat",
+      "locale": "en",
+      "anchors": [
+        "L1",
+        "code-2-L1",
+        "overview",
+        "related"
+      ],
+      "media": [
+        "chat-preview"
+      ]
+    },
+    {
+      "id": "cli",
+      "locale": "en",
+      "anchors": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "L8",
+        "code-2-L1",
+        "overview",
+        "related"
+      ],
+      "media": []
+    },
+    {
+      "id": "connect",
+      "locale": "en",
+      "anchors": [
+        "L1",
+        "L2",
+        "L3",
+        "overview",
+        "related"
+      ],
+      "media": [
+        "connection-preview"
+      ]
+    },
+    {
+      "id": "create",
+      "locale": "en",
+      "anchors": [
+        "L1",
+        "overview",
+        "related"
+      ],
+      "media": []
+    },
+    {
+      "id": "dx12-hud",
+      "locale": "en",
+      "anchors": [
+        "overview",
+        "related"
+      ],
+      "media": []
+    },
+    {
+      "id": "effects",
+      "locale": "en",
+      "anchors": [
+        "overview",
+        "related"
+      ],
+      "media": []
+    },
+    {
+      "id": "glossary",
+      "locale": "en",
+      "anchors": [
+        "overview",
+        "related"
+      ],
+      "media": []
+    },
+    {
+      "id": "history-privacy",
+      "locale": "en",
+      "anchors": [
+        "overview",
+        "related"
+      ],
+      "media": []
+    },
+    {
+      "id": "install",
+      "locale": "en",
+      "anchors": [
+        "L1",
+        "L10",
+        "L11",
+        "L12",
+        "L13",
+        "L14",
+        "L15",
+        "L16",
+        "L17",
+        "L18",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "L8",
+        "L9",
+        "overview",
+        "related"
+      ],
+      "media": []
+    },
+    {
+      "id": "licensing",
+      "locale": "en",
+      "anchors": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "overview",
+        "related"
+      ],
+      "media": []
+    },
+    {
+      "id": "localization",
+      "locale": "en",
+      "anchors": [
+        "adding-language",
+        "overview",
+        "reader",
+        "reading"
+      ],
+      "media": []
+    },
+    {
+      "id": "mcp",
+      "locale": "en",
+      "anchors": [
+        "L1",
+        "L2",
+        "L3",
+        "code-2-L1",
+        "code-2-L2",
+        "code-2-L3",
+        "code-2-L4",
+        "code-2-L5",
+        "code-2-L6",
+        "code-2-L7",
+        "code-2-L8",
+        "code-2-L9",
+        "local-http",
+        "overview",
+        "related",
+        "stdio"
+      ],
+      "media": []
+    },
+    {
+      "id": "native-shaders",
+      "locale": "en",
+      "anchors": [
+        "overview",
+        "related"
+      ],
+      "media": []
+    },
+    {
+      "id": "permissions",
+      "locale": "en",
+      "anchors": [
+        "overview",
+        "related"
+      ],
+      "media": []
+    },
+    {
+      "id": "protocol",
+      "locale": "en",
+      "anchors": [
+        "capture",
+        "connection",
+        "conversation",
+        "dx12",
+        "help",
+        "language",
+        "permissions",
+        "shaders",
+        "state",
+        "transport"
+      ],
+      "media": []
+    },
+    {
+      "id": "python-client",
+      "locale": "en",
+      "anchors": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "L8",
+        "api",
+        "code-2-L1",
+        "code-2-L10",
+        "code-2-L11",
+        "code-2-L2",
+        "code-2-L3",
+        "code-2-L4",
+        "code-2-L5",
+        "code-2-L6",
+        "code-2-L7",
+        "code-2-L8",
+        "code-2-L9",
+        "errors",
+        "example",
+        "parameters"
+      ],
+      "media": []
+    },
+    {
+      "id": "reference",
+      "locale": "en",
+      "anchors": [
+        "overview",
+        "related"
+      ],
+      "media": []
+    },
+    {
+      "id": "replace-fx",
+      "locale": "en",
+      "anchors": [
+        "L1",
+        "overview",
+        "related"
+      ],
+      "media": []
+    },
+    {
+      "id": "sdk",
+      "locale": "en",
+      "anchors": [
+        "L1",
+        "code-2-L1",
+        "code-2-L2",
+        "code-2-L3",
+        "code-2-L4",
+        "code-2-L5",
+        "code-2-L6",
+        "code-3-L1",
+        "connection",
+        "limits",
+        "local-access",
+        "operations",
+        "options",
+        "overview",
+        "related",
+        "remote"
+      ],
+      "media": []
+    },
+    {
+      "id": "start",
+      "locale": "en",
+      "anchors": [
+        "overview",
+        "related"
+      ],
+      "media": []
+    },
+    {
+      "id": "tour",
+      "locale": "en",
+      "anchors": [
+        "overview",
+        "related"
+      ],
+      "media": []
+    },
+    {
+      "id": "troubleshooting",
+      "locale": "en",
+      "anchors": [
+        "overview",
+        "related"
+      ],
+      "media": []
+    },
+    {
+      "id": "update",
+      "locale": "en",
+      "anchors": [
+        "overview",
+        "related"
+      ],
+      "media": []
+    },
+    {
+      "id": "advanced-workflows",
+      "locale": "fr",
+      "anchors": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "advanced-1",
+        "advanced-10",
+        "advanced-11",
+        "advanced-12",
+        "advanced-2",
+        "advanced-3",
+        "advanced-4",
+        "advanced-5",
+        "advanced-7",
+        "advanced-9",
+        "code-2-L1",
+        "code-3-L1",
+        "code-3-L2",
+        "code-3-L3",
+        "code-3-L4",
+        "code-4-L1",
+        "code-4-L2",
+        "code-4-L3",
+        "code-4-L4",
+        "code-4-L5",
+        "code-5-L1",
+        "code-5-L2",
+        "code-5-L3",
+        "code-5-L4",
+        "code-6-L1",
+        "code-7-L1",
+        "code-7-L2",
+        "code-7-L3",
+        "code-7-L4"
+      ],
+      "media": []
+    },
+    {
+      "id": "architecture",
+      "locale": "fr",
+      "anchors": [
+        "design-1",
+        "design-10",
+        "design-11",
+        "design-12",
+        "design-2",
+        "design-3",
+        "design-4",
+        "design-5",
+        "design-6",
+        "design-7",
+        "design-8",
+        "design-9"
+      ],
+      "media": []
+    },
+    {
+      "id": "capture",
+      "locale": "fr",
+      "anchors": [
+        "L1",
+        "overview",
+        "related"
+      ],
+      "media": []
+    },
+    {
+      "id": "catalog",
+      "locale": "fr",
+      "anchors": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "overview",
+        "related"
+      ],
+      "media": []
+    },
+    {
+      "id": "chat",
+      "locale": "fr",
+      "anchors": [
+        "L1",
+        "code-2-L1",
+        "overview",
+        "related"
+      ],
+      "media": [
+        "chat-preview"
+      ]
+    },
+    {
+      "id": "cli",
+      "locale": "fr",
+      "anchors": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "L8",
+        "code-2-L1",
+        "overview",
+        "related"
+      ],
+      "media": []
+    },
+    {
+      "id": "connect",
+      "locale": "fr",
+      "anchors": [
+        "L1",
+        "L2",
+        "L3",
+        "overview",
+        "related"
+      ],
+      "media": [
+        "connection-preview"
+      ]
+    },
+    {
+      "id": "create",
+      "locale": "fr",
+      "anchors": [
+        "L1",
+        "overview",
+        "related"
+      ],
+      "media": []
+    },
+    {
+      "id": "dx12-hud",
+      "locale": "fr",
+      "anchors": [
+        "overview",
+        "related"
+      ],
+      "media": []
+    },
+    {
+      "id": "effects",
+      "locale": "fr",
+      "anchors": [
+        "overview",
+        "related"
+      ],
+      "media": []
+    },
+    {
+      "id": "glossary",
+      "locale": "fr",
+      "anchors": [
+        "overview",
+        "related"
+      ],
+      "media": []
+    },
+    {
+      "id": "history-privacy",
+      "locale": "fr",
+      "anchors": [
+        "overview",
+        "related"
+      ],
+      "media": []
+    },
+    {
+      "id": "install",
+      "locale": "fr",
+      "anchors": [
+        "L1",
+        "L10",
+        "L11",
+        "L12",
+        "L13",
+        "L14",
+        "L15",
+        "L16",
+        "L17",
+        "L18",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "L8",
+        "L9",
+        "overview",
+        "related"
+      ],
+      "media": []
+    },
+    {
+      "id": "licensing",
+      "locale": "fr",
+      "anchors": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "overview",
+        "related"
+      ],
+      "media": []
+    },
+    {
+      "id": "localization",
+      "locale": "fr",
+      "anchors": [
+        "adding-language",
+        "overview",
+        "reader",
+        "reading"
+      ],
+      "media": []
+    },
+    {
+      "id": "mcp",
+      "locale": "fr",
+      "anchors": [
+        "L1",
+        "L2",
+        "L3",
+        "code-2-L1",
+        "code-2-L2",
+        "code-2-L3",
+        "code-2-L4",
+        "code-2-L5",
+        "code-2-L6",
+        "code-2-L7",
+        "code-2-L8",
+        "code-2-L9",
+        "local-http",
+        "overview",
+        "related",
+        "stdio"
+      ],
+      "media": []
+    },
+    {
+      "id": "native-shaders",
+      "locale": "fr",
+      "anchors": [
+        "overview",
+        "related"
+      ],
+      "media": []
+    },
+    {
+      "id": "permissions",
+      "locale": "fr",
+      "anchors": [
+        "overview",
+        "related"
+      ],
+      "media": []
+    },
+    {
+      "id": "protocol",
+      "locale": "fr",
+      "anchors": [
+        "capture",
+        "connection",
+        "conversation",
+        "dx12",
+        "help",
+        "language",
+        "permissions",
+        "shaders",
+        "state",
+        "transport"
+      ],
+      "media": []
+    },
+    {
+      "id": "python-client",
+      "locale": "fr",
+      "anchors": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "L8",
+        "api",
+        "code-2-L1",
+        "code-2-L10",
+        "code-2-L11",
+        "code-2-L2",
+        "code-2-L3",
+        "code-2-L4",
+        "code-2-L5",
+        "code-2-L6",
+        "code-2-L7",
+        "code-2-L8",
+        "code-2-L9",
+        "errors",
+        "example",
+        "parameters"
+      ],
+      "media": []
+    },
+    {
+      "id": "reference",
+      "locale": "fr",
+      "anchors": [
+        "overview",
+        "related"
+      ],
+      "media": []
+    },
+    {
+      "id": "replace-fx",
+      "locale": "fr",
+      "anchors": [
+        "L1",
+        "overview",
+        "related"
+      ],
+      "media": []
+    },
+    {
+      "id": "sdk",
+      "locale": "fr",
+      "anchors": [
+        "L1",
+        "code-2-L1",
+        "code-2-L2",
+        "code-2-L3",
+        "code-2-L4",
+        "code-2-L5",
+        "code-2-L6",
+        "code-3-L1",
+        "connection",
+        "limits",
+        "local-access",
+        "operations",
+        "options",
+        "overview",
+        "related",
+        "remote"
+      ],
+      "media": []
+    },
+    {
+      "id": "start",
+      "locale": "fr",
+      "anchors": [
+        "overview",
+        "related"
+      ],
+      "media": []
+    },
+    {
+      "id": "tour",
+      "locale": "fr",
+      "anchors": [
+        "overview",
+        "related"
+      ],
+      "media": []
+    },
+    {
+      "id": "troubleshooting",
+      "locale": "fr",
+      "anchors": [
+        "overview",
+        "related"
+      ],
+      "media": []
+    },
+    {
+      "id": "update",
+      "locale": "fr",
+      "anchors": [
+        "overview",
+        "related"
+      ],
+      "media": []
+    }
+  ]
+}

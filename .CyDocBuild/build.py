@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def inputs(root=ROOT):
     work = root / ".CyDocBuild"
     names = ["CMakeLists.txt", "companion/transport.py"]
-    names.extend(".CyDocBuild/" + name for name in ("cydoc.config.json", "cydoc.lock.json", "package.json", "package-lock.json", "build.py", "export.mjs", "check.mjs", "reader.mjs", "reader.html", "reader.css", "redirect.mjs", "api-revisions.json"))
+    names.extend(".CyDocBuild/" + name for name in ("cydoc.config.json", "cydoc.lock.json", "package.json", "package-lock.json", "build.py", "export.mjs", "check.mjs", "reader.mjs", "reader.html", "reader.css", "redirect.mjs", "api-revisions.json", "DocAI.md", "public-addresses.json"))
     for folder in ("manual", "assets", "vendor"):
         names.extend(path.relative_to(root).as_posix() for path in (work / folder).rglob("*") if path.is_file())
     return sorted(set(names))
@@ -83,9 +83,9 @@ def build(root=ROOT, header=None, check=False):
     if hashlib.sha256(archive.read_bytes()).hexdigest() != lock["sha256"]: raise ValueError("CyDoc package hash mismatch")
     installed = work / "node_modules/cydoc"
     if not (installed / "package.json").is_file(): raise ValueError("Install documentation dependencies with npm --prefix .CyDocBuild ci --omit=peer")
-    # CyDoc keeps version 0.1.0 across these revisions; compare actual package bytes.
+    # Verify the pinned package, including the reader navigation and diagram helpers.
     with tarfile.open(archive) as package:
-        for name in ("dist/index.js", "dist/viewer.js", "tools/build.mjs"):
+        for name in ("package.json", "dist/index.js", "dist/viewer.js", "dist/viewer.css", "dist/navigation.js", "dist/reading-view.js", "dist/diagram-tools.js", "tools/build.mjs", "tools/compiler.mjs", "tools/diagrams.mjs"):
             if (installed / name).read_bytes() != package.extractfile("package/" + name).read(): raise ValueError("Installed CyDoc does not match the pinned revision")
     node = shutil.which("node")
     if not node or int(subprocess.check_output([node, "--version"], text=True).lstrip("v").split(".")[0]) < 22: raise ValueError("Node.js 22+ is a build-time requirement")

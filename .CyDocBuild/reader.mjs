@@ -31,10 +31,6 @@ let theme = 'nord';
 try { if (localStorage.getItem('cydoc:theme')) theme = undefined; } catch {}
 const viewer = mountViewer(root, data, { homePage: 'start', initialLocale: 'en', initialTheme: theme, storageId: 'cyrsassistant-help', assetBase: 'DocData/', modules, loadAsset });
 window.addEventListener('keydown', event => {
-  if (event.key === 'Escape') {
-    const dialog = root.querySelector('dialog[open]');
-    if (dialog) { event.preventDefault(); dialog.close(); }
-  }
   if (event.key === 'F1') { event.preventDefault(); location.hash = createLink({ locale: parseLink(location.hash, 'en', 'start').locale, pageId: 'start' }); }
 });
 let lastQuery;

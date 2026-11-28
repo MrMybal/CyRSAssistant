@@ -2,12 +2,17 @@
 id: mcp
 title: Clients MCP externes
 description: Connectez un client MCP en lecture seule ou avec l’écriture explicitement activée.
-section: Clients externes
+section: Clients externes / API
 order: 14
-sourceRevision: 6
+sourceRevision: 7
+kind: guide
+previous: sdk
+next: advanced-workflows
 ---
 
 ## Vue d’ensemble {#overview}
+
+Choisissez HTTP si le client accepte une adresse de serveur local, ou stdio s’il lance un processus. Ces transports possèdent des accès distincts ; aucun ne demande de connexion fournisseur dans le tchat.
 
 ## Serveur HTTP local {#local-http}
 
@@ -18,7 +23,7 @@ Choisissez **Local contrôlé**, **Jeton seul** ou **Protégé** selon les combi
 ## Serveur stdio natif {#stdio}
 
 
-Dans la version 0.10.0, lancez `CyRSAssistantCLI.exe mcp` depuis le dossier d’installation, avec `--allow-write` uniquement pour un client de confiance. `python -m companion.mcp` redirige vers le serveur SDK. L’écriture respecte aussi le mode du panneau ; À la demande nécessite les vrais boutons. Voir [la connexion, les outils et les résultats conservés](doc:sdk).
+Actuellement, lancez `CyRSAssistantCLI.exe mcp` depuis le dossier d’installation, avec `--allow-write` uniquement pour un client de confiance. `python -m companion.mcp` redirige vers le serveur SDK. L’écriture respecte aussi le mode du panneau ; À la demande nécessite les vrais boutons. Voir [la connexion, les outils et les résultats conservés](doc:sdk).
 
 Un client MCP externe peut lancer le serveur stdio du paquet de développement, notamment OpenCode ou Antigravity s’ils acceptent une commande MCP locale. La version 0.10.0 propose également OpenCode ACP et Antigravity comme fournisseurs dans l’overlay.
 

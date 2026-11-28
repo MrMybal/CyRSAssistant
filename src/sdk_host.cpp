@@ -417,12 +417,16 @@ int wmain(int argc,wchar_t** argv) {
             Host host(pipe,runtime,true,false,options,local);
             McpServer mcp(*host.registry,"CyRSAssistant",host.server_options());
             auto handler=[&](const Json& request,const CallContext& c){return mcp_images(mcp.handle(request,c));};
-            std::unique_ptr<LocalHttpServer> server;
-            if(local.at("requires_token").get<bool>())server=std::make_unique<LocalHttpServer>(local.at("token").get<std::string>(),handler);
-            else server=std::make_unique<LocalHttpServer>(LocalHttpServer::UnauthenticatedLoopback{},handler);
-            const auto port=server->start();
+            LocalMcpEndpoint endpoint;
+            endpoint.name="CyRSAssistant";endpoint.version=cymcp::version;
+            endpoint.requires_token=[required=local.at("requires_token").get<bool>()]{return required;};
+            endpoint.handler=handler;
+            // Only /mcp follows the local profile. Keep /v1 authenticated, including in Free.
+            const auto http_token=local.at("requires_token").get<bool>()?local.at("token").get<std::string>():random_token();
+            LocalHttpServer server(http_token,handler,4,provider_message_limit,std::move(endpoint));
+            const auto port=server.start();
             output({{"url","http://127.0.0.1:"+std::to_string(port)+"/mcp"},{"profile",local.at("profile")},{"epoch",local.at("epoch")}});
-            std::string stop;std::getline(std::cin,stop);server->stop();return 0;
+            std::string stop;std::getline(std::cin,stop);server.stop();return 0;
         }
         const bool worker=command=="worker";
         if(command=="call"){options["large_results"]=false;if(!options.contains("wait_for_approval")){DWORD mode=0;options["wait_for_approval"]=GetConsoleMode(GetStdHandle(STD_INPUT_HANDLE),&mode)!=FALSE;}}

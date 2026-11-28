@@ -2,9 +2,12 @@
 id: update
 title: Mises à jour, sauvegardes et retour arrière
 description: Mettez à jour en conservant presets, réglages, catalogues et shaders générés.
-section: Aide et références
+section: Aide et référence
 order: 17
-sourceRevision: 4
+sourceRevision: 5
+kind: guide
+previous:
+next: troubleshooting
 ---
 
 ## Vue d’ensemble {#overview}

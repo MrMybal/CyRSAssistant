@@ -12,8 +12,8 @@
     </td>
     <td width="300" align="right" valign="top">
       <p><sub>Licence de l’application</sub><br><a href="LICENSE"><strong>GPL-3.0-only</strong></a></p>
-      <p><sub>Version</sub><br><a href="VERSION.fr.md"><strong>0.10.1</strong></a><br><strong>PROTOTYPE</strong></p>
-      <p><a href="https://github.com/MrMybal/CyRSAssistant/releases/download/v0.10.1/CyRSAssistant-0.10.1-windows-x64.zip"><strong>Télécharger 0.10.1</strong></a><br><sub>Windows x64 · préversion</sub></p>
+      <p><sub>Version</sub><br><a href="VERSION.fr.md"><strong>0.10.2</strong></a><br><strong>PROTOTYPE</strong></p>
+      <p><a href="https://github.com/MrMybal/CyRSAssistant/releases/download/v0.10.2/CyRSAssistant-0.10.2-windows-x64.zip"><strong>Télécharger 0.10.2</strong></a><br><sub>Windows x64 · préversion</sub></p>
     </td>
   </tr>
 </table>
@@ -23,9 +23,9 @@
 
 Un assistant IA intégré à ReShade pour les joueurs qui veulent décrire un style, inspecter leurs effets installés et régler le rendu pendant une partie. Discutez avec un fournisseur connecté, générez des effets ReShade FX et remplacez des pixel shaders du jeu sélectionnés.
 
-> **PROTOTYPE · 0.10.1**
+> **PROTOTYPE · 0.10.2**
 >
-> La version 0.10.1 ajoute le MCP HTTP local facultatif avec Free comme profil par défaut, aux côtés de Local contrôlé, Jeton seul et Protégé.
+> La version 0.10.2 intègre CyMCPSDK 0.7.5 avec la découverte MCP locale et CyDoc 0.2.0 avec des parcours guidés, des tutoriels plus clairs et un dépannage par symptôme.
 >
 > Le paquet Windows fournit les conversations CyMCPSDK, le CLI natif et MCP dans le paquet Windows. La qualité du rendu et la compatibilité restent à évaluer dans chaque jeu. Consultez les [notes de version et limites documentées](VERSION.fr.md).
 
@@ -58,7 +58,7 @@ Le panneau conserve l’historique intégral en mémoire ; des checkpoints SDK p
 - **Clients MCP externes** : exposer les lectures prises en charge et l’écriture optionnelle aux agents compatibles, notamment les clients utilisés avec OpenCode ou Antigravity.
 - **MCP HTTP local** : activez-le dans Options et copiez son adresse loopback. Free ne demande ni jeton ni confirmation supplémentaire ; Local contrôlé, Jeton seul et Protégé restent disponibles. Les profils explicitement choisis sont conservés.
 - **Outils SDK partagés** : 27 opérations applicatives avec schémas d’arguments et vérification des versions dans le tchat, le CLI et MCP. Chaque point d’entrée applique ses contrôles d’accès configurés.
-- **Aide illustrée bilingue** : 27 pages par langue, recherche, images, schémas SVG, thèmes, positions de lecture et exemples d’API publique dans le [lecteur HTML](https://mrmybal.github.io/CyRSAssistant/Documentation.html#/fr/start).
+- **Aide illustrée bilingue** : 27 pages par langue, parcours guidés, recherche filtrée, images, schémas SVG agrandissables avec explication textuelle, thèmes, positions de lecture et exemples d’API publique dans le [lecteur HTML](https://mrmybal.github.io/CyRSAssistant/Documentation.html#/fr/start).
 
 ---
 
@@ -66,12 +66,14 @@ Le panneau conserve l’historique intégral en mémoire ; des checkpoints SDK p
 
 Nécessite un **jeu Windows 64 bits avec ReShade 6.8 et la prise en charge complète des add-ons**. Python et le runtime DXC sont intégrés. Les binaires natifs nécessitent aussi le runtime Microsoft Visual C++ 2015–2022 x64. Les fournisseurs CLI nécessitent leur propre CLI installé et une session ouverte ; les API et modèles locaux nécessitent une adresse de service et un modèle.
 
-1. [Téléchargez CyRSAssistant 0.10.1 pour Windows x64](https://github.com/MrMybal/CyRSAssistant/releases/download/v0.10.1/CyRSAssistant-0.10.1-windows-x64.zip). Les [notes de publication et empreintes de contrôle](https://github.com/MrMybal/CyRSAssistant/releases/tag/v0.10.1) accompagnent le ZIP.
+1. [Téléchargez CyRSAssistant 0.10.2 pour Windows x64](https://github.com/MrMybal/CyRSAssistant/releases/download/v0.10.2/CyRSAssistant-0.10.2-windows-x64.zip). Les [notes de publication et empreintes de contrôle](https://github.com/MrMybal/CyRSAssistant/releases/tag/v0.10.2) accompagnent le ZIP.
 2. Fermez le jeu. Sauvegardez l’ancien add-on, le compagnon, le CLI natif, le runtime et les notices, puis extrayez le ZIP à côté de la DLL ReShade en conservant tous les dossiers. Gardez votre ReShade.ini, vos presets, vos shaders générés, le catalogue CyRSAssistant/library et vos réglages/historiques SDK privés.
 3. Lancez le jeu et ouvrez **CyRSAssistant** dans ReShade. Choisissez un fournisseur dans **Connexion**, connectez-vous, puis écrivez dans **Tchat** et cliquez sur **Envoyer** ou appuyez sur **Ctrl+Entrée**.
 4. Ouvrez **Aide > Ouvrir la documentation**, un bouton d’aide contextuel ou **F1** lorsque le panneau CyRSAssistant a le focus. Vous pouvez aussi ouvrir directement `CyRSAssistant/Documentation/Documentation.html`.
 
-Conservez tout le dossier `CyRSAssistant/Documentation`, y compris `DocAI.md` et `DocData/`. Le lecteur fourni fonctionne via **file://**, sans serveur, CDN ni connexion Internet. Le [manuel en ligne](https://mrmybal.github.io/CyRSAssistant/Documentation.html#/fr/start) utilise le même lecteur mais décrit actuellement la version 0.9.0. Ouvrez le manuel fourni pour le guide complet 0.10.1, avec les options CyMCPSDK, la reprise des sessions et le CLI/MCP natif. Voir [l’installation](https://mrmybal.github.io/CyRSAssistant/Documentation.html#/fr/install) et [la mise à jour ou le retour arrière](https://mrmybal.github.io/CyRSAssistant/Documentation.html#/fr/update).
+Conservez tout le dossier `CyRSAssistant/Documentation`, y compris `DocAI.md` et `DocData/`. Le lecteur fourni fonctionne via **file://**, sans serveur, CDN ni connexion Internet. Le [manuel en ligne](https://mrmybal.github.io/CyRSAssistant/Documentation.html#/fr/start) utilise le même lecteur ; l’édition publiée peut différer de la version installée. Ouvrez le manuel fourni pour le guide complet 0.10.2, avec les options CyMCPSDK, la reprise des sessions et le CLI/MCP natif. Voir [l’installation](https://mrmybal.github.io/CyRSAssistant/Documentation.html#/fr/install) et [la mise à jour ou le retour arrière](https://mrmybal.github.io/CyRSAssistant/Documentation.html#/fr/update).
+
+Pour une première session, suivez [l’installation](https://mrmybal.github.io/CyRSAssistant/Documentation.html#/fr/install), [la connexion](https://mrmybal.github.io/CyRSAssistant/Documentation.html#/fr/connect) et [le premier tchat](https://mrmybal.github.io/CyRSAssistant/Documentation.html#/fr/chat). Si une étape échoue, consultez le [dépannage par symptôme](https://mrmybal.github.io/CyRSAssistant/Documentation.html#/fr/troubleshooting). Le manuel fourni conserve ces routes sous `Documentation.html#/fr/PAGE`.
 
 ## Sources, compilation et bibliothèques nécessaires
 
@@ -94,9 +96,11 @@ python tools/package.py --install
 python tools/package.py
 ```
 
-Les scripts de préparation récupèrent les versions épinglées de ReShade, Dear ImGui, nlohmann/json et Microsoft DXC. L’archive locale CyDoc et le fichier de verrouillage npm fournissent le générateur documentaire. Seul le module image est inclus dans le lecteur ; les schémas sont des SVG statiques.
+Les scripts de préparation récupèrent les versions épinglées de ReShade, Dear ImGui, nlohmann/json et Microsoft DXC. L’archive locale CyDoc et le fichier de verrouillage npm fournissent le générateur documentaire. Le lecteur utilise CyDoc 0.2.0 au commit `9837f81`. Seul le module image est inclus ; les schémas sont des SVG statiques avec explication textuelle et agrandissement dans la fenêtre.
 
-Le ZIP d’installation est `dist/CyRSAssistant-0.10.1-windows-x64.zip`. Le ZIP développeur, `dist/CyRSAssistant-0.10.1.zip`, contient les sources correspondantes et les instructions de compilation. Lancez l’add-on compilé dans le jeu via ReShade ; le compagnon démarre depuis le panneau.
+CyMCPSDK 0.7.5 est compilé depuis l’archive épinglée de ses sources. libcurl 8.23.0 est aussi compilé localement : le cache de sources du SDK voisin est prioritaire, avec téléchargement officiel et vérification SHA-256 en repli. TLS utilise Schannel sous Windows.
+
+Le ZIP d’installation est `dist/CyRSAssistant-0.10.2-windows-x64.zip`. Le ZIP développeur, `dist/CyRSAssistant-0.10.2.zip`, contient les sources correspondantes et les instructions de compilation. Lancez l’add-on compilé dans le jeu via ReShade ; le compagnon démarre depuis le panneau.
 
 </details>
 
@@ -117,8 +121,9 @@ CyRSAssistant par Cyberalien utilise [GPL-3.0-only](LICENSE). Les composants tie
 | [CPython 3.11.5](https://github.com/python/cpython/tree/v3.11.5) | [PSF et notices des composants](LICENCES/Python.txt) | Runtime intégré au compagnon ; les [notices complémentaires](LICENCES/AssistantRuntime-Notices.txt) couvrent ses bibliothèques. |
 | [PyInstaller 6.20.0](https://github.com/pyinstaller/pyinstaller/tree/v6.20.0) | [GPL-2.0-or-later avec exception du bootloader ; hooks d’exécution Apache-2.0](LICENCES/PyInstaller.txt) | Création du compagnon, bootloader et hooks d’exécution intégrés. |
 | [Runtime C/C++ Microsoft](https://visualstudio.microsoft.com/license-terms/vs2022-cruntime/) | [Conditions Microsoft](LICENCES/Microsoft-Visual-C-Runtime.docx) et [notice du runtime Windows](LICENCES/Microsoft-Windows-Runtime.txt) | Composants natifs de la distribution Windows. |
-| [CyMCPSDK 0.7.1](https://github.com/MrMybal/CyMCPSDK/tree/34d4bcae126bc83d1a2925b5047dac36e3d09d92) | [MIT](LICENCES/CyMCPSDK.txt), [cpp-httplib MIT](LICENCES/cpp-httplib.txt), [PicoSHA2 MIT](LICENCES/PicoSHA2.txt) | Core, Platform, Http, MCP et AI natifs dans le paquet Windows. |
-| [CyDoc 0.1.0](https://github.com/MrMybal/CyDoc/tree/6ddf9a582defb2f11fbb3f992afef6f98dcadc93) | [MIT](LICENCES/CyDoc.txt) | Lecteur local et module image intégrés ; révision et empreinte de l’archive épinglées. |
+| [CyMCPSDK 0.7.5](https://github.com/MrMybal/CyMCPSDK/tree/35d2d4fd85982d3d0ba278594e85fa37f325b4f2) | [MIT](LICENCES/CyMCPSDK.txt), [cpp-httplib MIT](LICENCES/cpp-httplib.txt), [PicoSHA2 MIT](LICENCES/PicoSHA2.txt) | Core, Platform, Http, MCP et AI natifs dans le paquet Windows. |
+| [libcurl 8.23.0](https://curl.se/download/curl-8.23.0.zip) | [Licence curl](LICENCES/curl.txt) | Transport HTTP(S) du SDK, lié statiquement avec TLS Schannel. |
+| [CyDoc 0.2.0](https://github.com/MrMybal/CyDoc/tree/9837f815cdaa67e3206f68e15d04f4700f040dbf) | [MIT](LICENCES/CyDoc.txt) | Lecteur local et module image intégrés ; révision et empreinte de l’archive épinglées. |
 | [Node.js 22+](https://github.com/nodejs/node) | [MIT et notices des composants](https://github.com/nodejs/node/blob/v22.x/LICENSE) | Génération documentaire pendant la compilation. |
 | [marked 17.0.6](https://github.com/markedjs/marked/tree/v17.0.6) | [MIT](https://github.com/markedjs/marked/blob/v17.0.6/LICENSE.md) | Compilation Markdown pendant la génération. |
 | [PrismJS 1.30.0](https://github.com/PrismJS/prism/tree/v1.30.0) | [MIT](https://github.com/PrismJS/prism/blob/v1.30.0/LICENSE) | Coloration syntaxique pendant la génération. |
@@ -146,3 +151,10 @@ Utilisez `--pipe` pour plusieurs jeux. Les outils actifs nécessitent une instan
 - [Documentation française](https://mrmybal.github.io/CyRSAssistant/Documentation.html#/fr/start) · [English documentation](https://mrmybal.github.io/CyRSAssistant/Documentation.html#/en/start).
 - [Dépôt des sources](https://github.com/MrMybal/CyRSAssistant) · [Versions publiées](https://github.com/MrMybal/CyRSAssistant/releases) · [Suivi des problèmes](https://github.com/MrMybal/CyRSAssistant/issues).
 - [Notes de version](VERSION.fr.md) · [Installation et connexion](https://mrmybal.github.io/CyRSAssistant/Documentation.html#/fr/install).
+
+<details>
+<summary>AI Usage — documentation</summary>
+
+[Guide documentaire pour les assistants](.CyDocBuild/DocAI.md) : sources, guides CyDoc épinglés, rédaction bilingue, génération hors ligne et vérification.
+
+</details>

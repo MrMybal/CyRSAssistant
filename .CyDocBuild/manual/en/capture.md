@@ -2,10 +2,13 @@
 id: capture
 title: Capture and visual feedback
 description: Capture a single frame and provide visual feedback through an external client.
-section: Guides
+section: Rendering / Game shaders
 order: 12
-revision: 3
+revision: 4
 parent: native-shaders
+kind: guide
+previous: dx12-hud
+next:
 ---
 
 ## Overview {#overview}

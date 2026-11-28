@@ -2,10 +2,13 @@
 id: replace-fx
 title: Replace an existing FX
 description: Identify an existing FX, compile its replacement and restore the previous effect.
-section: Guides
+section: Rendering / ReShade effects
 order: 8
-revision: 3
+revision: 4
 parent: effects
+kind: guide
+previous: create
+next:
 ---
 
 ## Overview {#overview}
@@ -23,7 +26,7 @@ Inspect loaded Bloom.fx and its controls. Replace that FX with an anamorphic ver
 5. Restore replaced effect restores the tracked previous activation states and disables the replacement.
 
 ```diagram
-{"type": "flow", "title": "Reversible FX replacement", "nodes": [{"id": "node-0", "label": "Identify original FX", "x": 20, "y": 20, "width": 570}, {"id": "node-1", "label": "Compile separate new FX", "x": 20, "y": 120, "width": 570}, {"id": "node-2", "label": "Initialize new technique", "x": 20, "y": 220, "width": 570}, {"id": "node-3", "label": "Disable original techniques", "x": 20, "y": 320, "width": 570}, {"id": "node-4", "label": "Restore tracked original if needed", "x": 20, "y": 420, "width": 570}], "edges": [{"from": "node-0", "to": "node-1"}, {"from": "node-1", "to": "node-2"}, {"from": "node-2", "to": "node-3"}, {"from": "node-3", "to": "node-4"}]}
+{"type": "flow", "title": "Reversible FX replacement", "nodes": [{"id": "node-0", "label": "Identify original FX", "x": 20, "y": 20, "width": 570}, {"id": "node-1", "label": "Compile separate new FX", "x": 20, "y": 120, "width": 570}, {"id": "node-2", "label": "Initialize new technique", "x": 20, "y": 220, "width": 570}, {"id": "node-3", "label": "Disable original techniques", "x": 20, "y": 320, "width": 570}, {"id": "node-4", "label": "Restore tracked original if needed", "x": 20, "y": 420, "width": 570}], "edges": [{"from": "node-0", "to": "node-1"}, {"from": "node-1", "to": "node-2"}, {"from": "node-2", "to": "node-3"}, {"from": "node-3", "to": "node-4"}], "description": "The new FX must compile and initialize before original techniques are disabled. Restoration uses the most recent tracked state."}
 ```
 
 ```callout

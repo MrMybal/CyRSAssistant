@@ -4,7 +4,10 @@ title: Catalogue, descriptions et portabilité
 description: Scannez les shaders, créez des descriptions et transférez les métadonnées.
 section: Utilisation avancée
 order: 11
-sourceRevision: 3
+sourceRevision: 4
+kind: guide
+previous:
+next: cli
 ---
 
 ## Vue d’ensemble {#overview}

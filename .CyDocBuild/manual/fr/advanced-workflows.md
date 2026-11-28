@@ -2,10 +2,13 @@
 id: advanced-workflows
 title: Parcours avancés : CLI, catalogue et shaders
 description: Utilisez le catalogue, l’API en ligne de commande et les clients externes.
-section: Guides
+section: Utilisation avancée
 order: 110
-sourceRevision: 3
+sourceRevision: 4
 parent: cli
+kind: guide
+previous: mcp
+next: protocol
 ---
 
 Ce guide conserve les exemples détaillés du premier guide français, actualisés pour les commandes disponibles. Les étapes de validation décrivent les vérifications à mener, et non une promesse de résultat visuel.

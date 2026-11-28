@@ -2,11 +2,13 @@
 id: protocol
 title: Local bridge API
 description: Call the local bridge with current runtime tokens and documented payloads.
-section: Guides
+section: External clients / API
 order: 100
-revision: 5
+revision: 6
 kind: api
 parent: mcp
+previous: advanced-workflows
+next:
 ---
 
 ## Transport {#transport}

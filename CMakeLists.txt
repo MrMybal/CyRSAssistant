@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(CyRSAssistant VERSION 0.10.1 LANGUAGES CXX RC)
+project(CyRSAssistant VERSION 0.10.2 LANGUAGES CXX RC)
 if(NOT WIN32 OR NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
   message(FATAL_ERROR "CyRSAssistant requires Windows x64")
 endif()
@@ -21,9 +21,9 @@ add_custom_command(OUTPUT "${CYRS_MANUAL_HEADER}" "${CMAKE_SOURCE_DIR}/Documenta
   COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/.CyDocBuild/build.py" --header "${CYRS_MANUAL_HEADER}"
   DEPENDS ${CYRS_HELP_INPUTS} CMakeLists.txt companion/transport.py
     .CyDocBuild/cydoc.config.json .CyDocBuild/cydoc.lock.json .CyDocBuild/package.json .CyDocBuild/package-lock.json
-    .CyDocBuild/build.py .CyDocBuild/export.mjs .CyDocBuild/check.mjs .CyDocBuild/api-revisions.json
+    .CyDocBuild/build.py .CyDocBuild/export.mjs .CyDocBuild/check.mjs .CyDocBuild/api-revisions.json .CyDocBuild/DocAI.md .CyDocBuild/public-addresses.json
     .CyDocBuild/reader.mjs .CyDocBuild/redirect.mjs .CyDocBuild/reader.html .CyDocBuild/reader.css
-    .CyDocBuild/vendor/cydoc-0.1.0.tgz
+    .CyDocBuild/vendor/cydoc-0.2.0.tgz
   VERBATIM)
 add_custom_target(cyrs_manual DEPENDS "${CYRS_MANUAL_HEADER}" "${CMAKE_SOURCE_DIR}/Documentation/Documentation.html")
 configure_file(src/resources.rc.in "${CMAKE_BINARY_DIR}/generated/resources.rc" @ONLY)
@@ -45,6 +45,12 @@ foreach(module LOCAL CHAT_UI CHAT_APP EXAMPLES TESTS BENCHMARKS)
   set(CYMCP_BUILD_${module} OFF CACHE BOOL "" FORCE)
 endforeach()
 execute_process(COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tools/bootstrap_sdk.py" COMMAND_ERROR_IS_FATAL ANY)
+# SDK 0.7.5 uses libcurl. Build its pinned sources here instead of linking another product's binaries.
+execute_process(COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tools/bootstrap_curl.py"
+  --cmake "${CMAKE_COMMAND}" --build-dir "${CMAKE_BINARY_DIR}/curl" --generator "${CMAKE_GENERATOR}"
+  --platform "${CMAKE_GENERATOR_PLATFORM}" --toolset "${CMAKE_GENERATOR_TOOLSET}"
+  COMMAND_ERROR_IS_FATAL ANY)
+set(CURL_DIR "${CMAKE_BINARY_DIR}/curl/install/lib/cmake/CURL" CACHE PATH "Pinned local libcurl" FORCE)
 add_subdirectory(third_party/cymcpsdk EXCLUDE_FROM_ALL)
 set(CYRS_SDK_HEADER "${CMAKE_BINARY_DIR}/generated/sdk_catalogue.hpp")
 add_custom_command(OUTPUT "${CYRS_SDK_HEADER}"
@@ -64,6 +70,15 @@ add_custom_command(TARGET CyRSAssistantCLI POST_BUILD
 
 include(CTest)
 if(BUILD_TESTING)
+  add_executable(sdk_mcp_discovery_tests third_party/cymcpsdk/tests/mcp_discovery_tests.cpp)
+  target_link_libraries(sdk_mcp_discovery_tests PRIVATE CyMCP::MCP)
+  target_include_directories(sdk_mcp_discovery_tests SYSTEM PRIVATE third_party/cymcpsdk/third_party/httplib)
+  target_compile_definitions(sdk_mcp_discovery_tests PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
+  add_test(NAME sdk_mcp_discovery COMMAND sdk_mcp_discovery_tests)
+  set_tests_properties(sdk_mcp_discovery PROPERTIES TIMEOUT 30)
+  add_executable(sdk_mcp_probe tests/sdk_mcp_probe.cpp)
+  target_link_libraries(sdk_mcp_probe PRIVATE CyMCP::MCP)
+  set_target_properties(sdk_mcp_probe PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
   add_executable(reshade_host WIN32 tests/reshade_host.cpp)
   target_link_libraries(reshade_host PRIVATE d3d11 user32)
   target_compile_options(reshade_host PRIVATE /utf-8)

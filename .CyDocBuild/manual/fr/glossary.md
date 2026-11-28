@@ -2,9 +2,13 @@
 id: glossary
 title: Glossaire
 description: Comprenez les FX, presets, techniques, bytecode, PSO et jetons de version.
-section: Aide et références
+section: Aide et référence
 order: 19
-sourceRevision: 3
+sourceRevision: 4
+kind: guide
+parent: reference
+previous: reference
+next: licensing
 ---
 
 ## Vue d’ensemble {#overview}

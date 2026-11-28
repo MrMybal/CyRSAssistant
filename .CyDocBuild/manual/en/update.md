@@ -4,7 +4,10 @@ title: Updates, backups and rollback
 description: Update files while keeping presets, settings, catalogs and generated shaders.
 section: Help and reference
 order: 17
-revision: 4
+revision: 5
+kind: guide
+previous:
+next: troubleshooting
 ---
 
 ## Overview {#overview}

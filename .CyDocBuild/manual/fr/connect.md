@@ -2,21 +2,24 @@
 id: connect
 title: Connecter un fournisseur
 description: Choisissez une session CLI ou une API et comprenez l’état de connexion.
-section: Guides
+section: Prise en main
 order: 3
-sourceRevision: 5
+sourceRevision: 6
 parent: start
+kind: guide
+previous: tour
+next: chat
 ---
 
 ## Vue d’ensemble {#overview}
 
-La version 0.10.0 utilise les conversations CyMCPSDK. Le sélecteur propose aussi OpenCode ACP, Antigravity, OpenAI Responses, Anthropic Messages, Ollama et LM Studio. Les identifiants de modèles proviennent du fournisseur lorsqu’il les expose ; déconnectez/modifiez pour les changer. Un CLI installé ne prouve pas l’accès au compte ou au modèle. Voir [l’intégration SDK](doc:sdk).
+CyRSAssistant utilise les conversations CyMCPSDK. Le sélecteur propose aussi OpenCode ACP, Antigravity, OpenAI Responses, Anthropic Messages, Ollama et LM Studio. Les identifiants de modèles proviennent du fournisseur lorsqu’il les expose ; déconnectez/modifiez pour les changer. Un CLI installé ne prouve pas l’accès au compte ou au modèle. Voir [l’intégration SDK](doc:sdk).
 
 | Fournisseur | Prérequis |
 | --- | --- |
 | Codex (session CLI) | CLI installé et connexion valide. Modèle vide utilise son défaut. |
 | Claude Code (session CLI) | CLI installé et connexion valide. Modèle vide utilise son défaut. |
-| API compatible OpenAI | URL Chat Completions complète, modèle et clé si nécessaire. |
+| API compatible OpenAI | Base API ou URL Chat Completions complète, modèle et clé si nécessaire. |
 | Modèle local (API) | Serveur local compatible lancé et identifiant réel du modèle. |
 | OpenCode ACP | CLI OpenCode compatible, compte et modèle configurés. |
 | Antigravity | Agent natif compatible installé et son compte. |
@@ -25,11 +28,9 @@ La version 0.10.0 utilise les conversations CyMCPSDK. Le sélecteur propose auss
 | Ollama | Service Ollama lancé et modèle déjà installé. |
 | LM Studio | Serveur LM Studio lancé et modèle déjà chargé. |
 
-1. Utilisez Déconnecter / modifier avant de changer les réglages actifs.
-2. Choisissez le fournisseur. Pour Chat Completions, conservez l’URL complète existante ou utilisez sa base API. Les autres adaptateurs utilisent leur URL de base et l’identifiant réel du modèle.
-3. Saisissez la clé dans Clé API si nécessaire ; jamais dans le tchat.
-4. Cliquez sur Connecter. Le compagnon démarre automatiquement.
-5. Pour les CLI, le premier message normal vérifie l’accès au modèle. La session reconnue seule ne prouve ni cet accès ni le quota.
+```steps
+{"items": [{"title": "Choisir un fournisseur", "body": "Utilisez Déconnecter / modifier avant de changer des réglages actifs. Sélectionnez un fournisseur dont vous avez déjà une session CLI ou un serveur API/local.", "result": "Connexion affiche les champs d’URL, de modèle ou de session correspondants.", "troubleshooting": "Consultez les prérequis ci-dessus ; Modèle local n’installe ni ne lance un modèle."}, {"title": "Renseigner ses réglages", "body": "Pour Chat Completions, utilisez la base API ou l’URL complète existante. Les autres adaptateurs utilisent leur base API. Indiquez le modèle réel et une clé dans Clé API seulement si nécessaire ; jamais dans le tchat.", "result": "Les réglages correspondent au service et à l’adaptateur choisis.", "troubleshooting": "Voir les [erreurs d’API et de modèle](doc:troubleshooting#connection). Les services distants exigent HTTPS."}, {"title": "Connecter la session", "body": "Cliquez sur Connecter. Le compagnon démarre automatiquement et tente la découverte des modèles lorsque le fournisseur la permet.", "result": "L’état signale une session initialisée ou une erreur précise. Cela ne prouve pas l’accès à l’inférence.", "troubleshooting": "Si le compagnon est inaccessible, vérifiez son emplacement et reconnectez-le selon le [dépannage de connexion](doc:troubleshooting#connection)."}, {"title": "Vérifier une première réponse", "body": "Ouvrez Tchat et envoyez une petite demande d’inspection du [tutoriel de première conversation](doc:chat#overview).", "result": "Le fournisseur répond ; tout problème de modèle, de session ou de quota apparaît sur cette demande réelle.", "troubleshooting": "Une session CLI reconnue ne prouve pas l’accès au modèle. Vérifiez le compte et le modèle hors du jeu."}]}
+```
 
 ```image
 {"id": "connection-preview", "src": "assets/screenshots/connection-preview.png", "alt": "Capture de développement antérieure en français : choix du fournisseur et session locale Codex reconnue. L’interface actuelle utilise Connexion.", "controls": "minimal"}

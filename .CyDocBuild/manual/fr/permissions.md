@@ -2,10 +2,13 @@
 id: permissions
 title: Autorisations et validations
 description: Choisissez les actions automatiques, les validations ou les opérations multiples.
-section: Guides
+section: Prise en main
 order: 5
-sourceRevision: 5
+sourceRevision: 6
 parent: chat
+kind: guide
+previous: chat
+next: effects
 ---
 
 ## Vue d’ensemble {#overview}
@@ -23,7 +26,7 @@ Le CLI SDK natif et MCP stdio exigent aussi `--allow-write` pour écrire. Cela n
 Choisissez Options > Mode d’autorisation. Le choix est mémorisé par jeu. Changer de mode annule la demande en cours et invalide ses autorisations sans restaurer les modifications précédentes.
 
 ```diagram
-{"type": "flow", "title": "À la demande", "nodes": [{"id": "node-0", "label": "L’assistant propose", "x": 20, "y": 20, "width": 570}, {"id": "node-1", "label": "Examiner valeurs ou sources", "x": 20, "y": 120, "width": 570}, {"id": "node-2", "label": "Autoriser ou refuser dans Tchat", "x": 20, "y": 220, "width": 570}, {"id": "node-3", "label": "Appliquer l’action approuvée", "x": 20, "y": 320, "width": 570}, {"id": "node-4", "label": "Vérifier le résultat", "x": 20, "y": 420, "width": 570}], "edges": [{"from": "node-0", "to": "node-1"}, {"from": "node-1", "to": "node-2"}, {"from": "node-2", "to": "node-3"}, {"from": "node-3", "to": "node-4"}]}
+{"type": "flow", "title": "À la demande", "nodes": [{"id": "node-0", "label": "L’assistant propose", "x": 20, "y": 20, "width": 250}, {"id": "node-1", "label": "Examiner valeurs ou sources", "x": 20, "y": 120, "width": 250}, {"id": "node-2", "label": "Autoriser cette action ?", "x": 20, "y": 220, "width": 250, "kind": "decision"}, {"id": "node-3", "label": "Appliquer l’action approuvée", "x": 20, "y": 440, "width": 250}, {"id": "node-4", "label": "Vérifier le résultat", "x": 20, "y": 550, "width": 250}, {"id": "denied", "label": "Arrêter cette action", "x": 350, "y": 250, "width": 250}], "edges": [{"from": "node-0", "to": "node-1"}, {"from": "node-1", "to": "node-2"}, {"from": "node-2", "to": "node-3", "label": "Autoriser"}, {"from": "node-3", "to": "node-4"}, {"from": "node-2", "to": "denied", "label": "Refuser"}], "description": "En mode À la demande, seule une action autorisée se poursuit. Un refus arrête cette action sans annuler les modifications précédentes."}
 ```
 
 L’autorisation concerne une action, une demande et son contenu exact. Une action modifiée doit être approuvée à nouveau. Refuser ou annuler interrompt l’action en attente. Lisez le résumé d’envoi des sources avant d’autoriser.

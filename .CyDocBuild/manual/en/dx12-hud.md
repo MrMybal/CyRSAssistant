@@ -2,10 +2,13 @@
 id: dx12-hud
 title: DX12, restoration and HUD limits
 description: Understand DX12 pipeline replacement, restoration and HUD removal limits.
-section: Guides
+section: Rendering / Game shaders
 order: 10
-revision: 3
+revision: 4
 parent: native-shaders
+kind: guide
+previous: native-shaders
+next: capture
 ---
 
 ## Overview {#overview}
@@ -19,7 +22,7 @@ DXIL uses bundled Microsoft DXC and its validator. Register spaces, signatures a
 3. Read limitations/errors and ReShade Log. Keep the original when uncertain.
 
 ```diagram
-{"type": "flow", "title": "Why a final filter cannot always remove a HUD", "nodes": [{"id": "node-0", "label": "Game scene is rendered", "x": 20, "y": 20, "width": 570}, {"id": "node-1", "label": "HUD may be composed into the same image", "x": 20, "y": 120, "width": 570}, {"id": "node-2", "label": "ReShade sees the resulting pixels", "x": 20, "y": 220, "width": 570}, {"id": "node-3", "label": "An earlier rendering stage may be needed", "x": 20, "y": 320, "width": 570}], "edges": [{"from": "node-0", "to": "node-1"}, {"from": "node-1", "to": "node-2"}, {"from": "node-2", "to": "node-3"}]}
+{"type": "flow", "title": "Why a final filter cannot always remove a HUD", "nodes": [{"id": "node-0", "label": "Game scene is rendered", "x": 20, "y": 20, "width": 570}, {"id": "node-1", "label": "HUD may be composed into the same image", "x": 20, "y": 120, "width": 570}, {"id": "node-2", "label": "ReShade sees the resulting pixels", "x": 20, "y": 220, "width": 570}, {"id": "node-3", "label": "An earlier rendering stage may be needed", "x": 20, "y": 320, "width": 570}], "edges": [{"from": "node-0", "to": "node-1"}, {"from": "node-1", "to": "node-2"}, {"from": "node-2", "to": "node-3"}], "description": "When scene and HUD already share the final image, a post-process cannot recover the hidden scene pixels."}
 ```
 
 ```callout

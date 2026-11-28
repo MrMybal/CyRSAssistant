@@ -2,10 +2,13 @@
 id: tour
 title: Se repérer dans l’interface
 description: Repérez Tchat, Connexion, Effets, Shaders, Options et l’aide contextuelle.
-section: Guides
+section: Prise en main
 order: 2
-sourceRevision: 4
+sourceRevision: 5
 parent: start
+kind: guide
+previous: install
+next: connect
 ---
 
 ## Vue d’ensemble {#overview}
@@ -26,8 +29,11 @@ Utilisez Ouvrir la documentation dans Aide ou un bouton contextuel à côté des
 
 Appuyez sur F1 lorsque l’onglet CyRSAssistant a le focus pour ouvrir son aide contextuelle. Utilisez le zoom du navigateur pour la taille de lecture. CyDoc conserve positions, onglets de code et navigation pendant la session. Ctrl+K ouvre la recherche ; F1 revient à Commencer ici. L’agrandissement des images reste dans le lecteur ; Échap le réduit.
 
+
+[Langue, filtres de recherche, mode lecture et notes personnelles](doc:localization#reader).
+
 ```diagram
-{"type": "flow", "title": "Quel parcours ?", "nodes": [{"id": "node-0", "label": "Question : Tchat", "x": 20, "y": 20, "width": 570}, {"id": "node-1", "label": "Fournisseur : Connexion", "x": 20, "y": 120, "width": 570}, {"id": "node-2", "label": "Réglage : Effets", "x": 20, "y": 220, "width": 570}, {"id": "node-3", "label": "Code natif : Shaders", "x": 20, "y": 320, "width": 570}, {"id": "node-4", "label": "Explication : Aide", "x": 20, "y": 420, "width": 570}], "edges": []}
+{"type": "flow", "title": "Quel parcours ?", "nodes": [{"id": "choose", "label": "Choisir une tâche", "x": 20, "y": 220, "width": 210}, {"id": "node-0", "label": "Question : Tchat", "x": 380, "y": 20, "width": 250, "link": "doc:chat"}, {"id": "node-1", "label": "Fournisseur : Connexion", "x": 380, "y": 130, "width": 250, "link": "doc:connect"}, {"id": "node-2", "label": "Réglage : Effets", "x": 380, "y": 240, "width": 250, "link": "doc:effects"}, {"id": "node-3", "label": "Code natif : Shaders", "x": 380, "y": 350, "width": 250, "link": "doc:native-shaders"}, {"id": "node-4", "label": "Explication : Aide", "x": 380, "y": 460, "width": 250, "link": "doc:localization#reader"}], "edges": [{"from": "choose", "to": "node-0"}, {"from": "choose", "to": "node-1"}, {"from": "choose", "to": "node-2"}, {"from": "choose", "to": "node-3"}, {"from": "choose", "to": "node-4"}], "description": "Choisissez une branche indépendante selon votre tâche. Chaque nom de panneau ouvre son guide ; ce n’est pas une suite imposée."}
 ```
 
 ## À lire aussi {#related}

@@ -2,15 +2,18 @@
 id: sdk
 title: CyMCPSDK, CLI et options avancées
 description: Utiliser le registre partagé, les résultats privés, les sessions et les outils externes configurés.
-section: Référence
+section: Utilisation avancée
 parent: cli
 order: 18
-sourceRevision: 4
+sourceRevision: 6
+kind: guide
+previous: cli
+next: mcp
 ---
 
 ## Vue d’ensemble {#overview}
 
-La version 0.10.1 intègre **CyMCPSDK 0.7.1**, révision `34d4bcae126bc83d1a2925b5047dac36e3d09d92`. Core, Platform, Http, MCP et AI sont compilés depuis l’archive de sources épinglée. La supervision de moteur local et ChatUI ne sont pas liés : l’application utilise des services locaux existants et le pont ImGui de ReShade ne fournit pas CyUI DocumentViews. Le panneau reçoit les événements Conversation depuis un worker ; les modifications ReShade restent sur le thread du jeu.
+Cette version intègre **CyMCPSDK 0.7.5**, révision `35d2d4fd85982d3d0ba278594e85fa37f325b4f2`. Core, Platform, Http, MCP et AI sont compilés depuis l’archive de sources épinglée. La supervision de moteur local et ChatUI ne sont pas liés : l’application utilise des services locaux existants et le pont ImGui de ReShade ne fournit pas CyUI DocumentViews. Le panneau reçoit les événements Conversation depuis un worker ; les modifications ReShade restent sur le thread du jeu.
 
 ## Opérations partagées {#operations}
 
@@ -60,6 +63,8 @@ Cette configuration stdio native est générique : utilisez le chemin réel de l
 ## Accès MCP HTTP local {#local-access}
 
 Activez **Options > Activer le MCP local**. Le compagnon démarre le serveur indépendamment d’un fournisseur de tchat. Copiez son adresse `http://127.0.0.1:<port>/mcp`. Le serveur écoute uniquement sur loopback ; le port change au redémarrage.
+
+Ce même serveur publie `GET /.well-known/cymcp` sans jeton dans tous les profils. L’annonce contient uniquement `protocol: "mcp"`, `path: "/mcp"`, `name: "CyRSAssistant"`, la version du serveur MCP (0.7.5) et `requiresToken` selon le profil actif. Elle ne publie ni secrets ni catalogue d’outils. CyMCPHub effectue le scan des ports et utilise la sonde SDK `probe_local_mcp` pour identifier le serveur, y compris en profil protégé. CyRSAssistant ne lance aucun scan de ports. Désactiver MCP ferme le serveur et son annonce. La route SDK `/v1` conserve une authentification distincte ; ouvrir `/mcp` en Free ne l’ouvre pas.
 
 | Profil | Jeton | Opérations |
 | --- | --- | --- |
